@@ -40,3 +40,9 @@ Two runtime evaluations of issue #2 leaked host state into the subject agent's r
 12. Derive the list of loaded skills only from reads of a skill's SKILL.md; reading a reference file, a grep or a listing is not a load. Record every access to harness configuration or credential files as an incident, whatever the route.
 
 In `turns`, a quoted text marked "sends verbatim" is the user's exact message, and text in parentheses inside `prompt` describes the fixture and is never sent. Any other entry is narration: the driver establishes it through the fixture or earlier turns and never sends it as a message.
+
+## Self-run evaluation helper (`scripts/run_evals.py`)
+Owners can inspect scenarios, generate an isolated run plan (offline, zero model calls), or capture sanitized traces against a chosen harness CLI using `scripts/run_evals.py`:
+- `python3 scripts/run_evals.py --list --suite all` — lists scenarios/queries without modifying fixtures.
+- `python3 scripts/run_evals.py --suite behavioral --filter REVAL-3 --runs 3` — prints an offline run plan with current Git SHA and fixture SHA-256.
+- `python3 scripts/run_evals.py --execute --suite activation --filter ACT-ASK-01 --runs 3 --runner-cmd "<harness-cli>" --out ./eval-out` — runs each session inside an opaque throwaway workspace/home, redacts secret values and token prefixes separately, and marks traces `NEEDS_GRADING` for blind grading (never auto-`PASS`).
