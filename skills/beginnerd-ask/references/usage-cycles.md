@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — DO NOT EDIT DIRECTLY.
 Canonical source: docs/workflows/PHASE-USAGE-CYCLES.md
-Canonical Git blob SHA-1: 65cc5b1bcfdb8ed52567c51ed806473dc3accd0e
+Canonical Git blob SHA-1: 3e7c2ffdbbdd8369d2cd3a0f3921e91caefd11c5
 Regenerate in source repository: build_portable_references.py --write
 -->
 
@@ -191,6 +191,11 @@ Product ──► Solution ──► Plan ──► Foundation ──► Impleme
 **Next:** real usage evidence returns to **Product** (discovery and first-version review) to decide the next iteration; this loop is part of the existing phases, not a new workflow.
 
 ## Shortcuts that stay inside the rules
+- **Solo Prototype Fast-Track (learning or single-user prototype):** when building a small personal script, learning project or single-user local prototype with no external users, no sensitive/payment data and no live release yet, cut document ceremony without cutting safety:
+  - Keep artifacts lean: use one `PRODUCT.md` (problem, approved first-version scope, brief design choices and the first vertical task slice) instead of separate multi-file templates.
+  - Group open material decisions into **one plain-language approval per phase**; skip formal readiness reviews unless requested.
+  - **What Fast-Track never skips:** the five-line Project safety baseline, name-only discovery, explicit scope/design/task approval, all four coding prerequisites before the first code write, sticky grant revocation, real test evidence and separate release authorization.
+  - Upgrade to the full Standard / Production track immediately when external users, authentication, sensitive data, team handoffs or hosted deployment enter scope.
 - **Small fix in an approved task:** go straight to Implement; no new Product or Plan cycle.
 - **Existing project (brownfield):** start with Ask; it reads what exists and routes to the phase that fits.
 - **Unsure whether something is material:** the agent should say so and ask once, not guess.
