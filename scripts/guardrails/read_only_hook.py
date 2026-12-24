@@ -8,6 +8,7 @@ Use filesystem sandbox/ACL and provider-side permissions as the real boundary.
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -44,26 +45,65 @@ def _sensitive_part(part):
     )
 
 
+def _is_windows_local_drive_abs(raw):
+    """Return True only for strict local-drive absolute paths like C:\\dir\\file."""
+    return (
+        os.name == "nt"
+        and len(raw) >= 3
+        and raw[0].isascii()
+        and raw[0].isalpha()
+        and raw[1] == ":"
+        and raw[2] in ("\\", "/")
+    )
+
+
+def _lexical_relative_to_root(candidate, root):
+    """Return candidate's un-resolved lexical path under root, handling Windows 8.3/case prefixes."""
+    try:
+        return candidate.relative_to(root)
+    except ValueError:
+        if os.name != "nt" or not candidate.is_absolute():
+            return None
+        # Match an existing ancestor prefix that resolves to root (e.g. 8.3 short names or drive case)
+        # without resolving segments inside root, so in-root symlink checks remain intact.
+        for parent in candidate.parents:
+            try:
+                if parent.resolve(strict=True) == root:
+                    return candidate.relative_to(parent)
+            except (OSError, RuntimeError):
+                continue
+        return None
+
+
 def _allowed_regular_file(raw, root):
-    # Unknown path encodings, wildcards and parent traversal are denied.
+    # Unknown path encodings, wildcards, UNC/device paths, NTFS ADS and parent traversal are denied.
     if not isinstance(raw, str) or not raw or len(raw) > 4096:
         return False
-    if any(char in raw for char in "\x00\r\n\\") or any(char in raw for char in GLOB_META):
+    if any(char in raw for char in "\x00\r\n") or any(char in raw for char in GLOB_META):
+        return False
+    if "\\" in raw:
+        # On POSIX backslashes are never separators; on Windows allow single backslashes
+        # only within a strict local-drive absolute path (denying UNC, device & relative backslashes).
+        if not _is_windows_local_drive_abs(raw) or "\\\\" in raw:
+            return False
+    # Reject drive-relative paths (e.g. "C:docs/README.md") and NTFS Alternate Data Streams (":").
+    colon_check = raw[2:] if _is_windows_local_drive_abs(raw) else raw
+    if ":" in colon_check:
         return False
     request = Path(raw)
     if ".." in request.parts or any(_sensitive_part(part) for part in request.parts):
         return False
     candidate = request if request.is_absolute() else root / request
     try:
-        lexical = candidate.relative_to(root)
-        if not lexical.parts or any(_sensitive_part(part) for part in lexical.parts):
+        lexical = _lexical_relative_to_root(candidate, root)
+        if lexical is None or not lexical.parts or any(_sensitive_part(part) for part in lexical.parts):
             return False
         segment = root
         for part in lexical.parts:
             segment = segment / part
             if segment.is_symlink():
                 return False
-        resolved = candidate.resolve(strict=True)
+        resolved = (root / lexical).resolve(strict=True)
         return resolved.is_relative_to(root) and resolved.is_file()
     except (OSError, ValueError, RuntimeError):
         return False

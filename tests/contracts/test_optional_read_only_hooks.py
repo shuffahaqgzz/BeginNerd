@@ -63,6 +63,9 @@ class ReadOnlyHookTests(unittest.TestCase):
             ".ssh/id_rsa", "../outside.md", str(self.outside),
             ".", "docs", "docs/missing.md", "docs\\README.md",
             "docs/../../outside.md", "docs/README.md*", "\u0000.env",
+            "\\\\server\\share\\README.md", "\\\\?\\C:\\Windows\\win.ini",
+            "\\\\.\\C:\\Windows\\win.ini", "C:docs\\README.md",
+            "docs/README.md:hidden", str(self.root / "docs/README.md") + ":hidden",
         ]:
             with self.subTest(path=filename):
                 self.assertEqual(self.decide("Read", {"file_path": filename}), "deny")
