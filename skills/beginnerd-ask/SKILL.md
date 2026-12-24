@@ -23,8 +23,9 @@ Help a beginner find the right next step. This companion explains, restores veri
 3. Resolve conflicts using current verified project evidence rather than stale memory or unsupported assumptions.
 4. Explain the situation in the user's preferred language. **Never expose internal workflow IDs, test IDs, action classes or status codes in beginner-facing replies unless they are needed or requested.** Expand necessary technical terms and keep the explanation brief.
 5. Load references/routing.md to choose the relevant skill. When the user asks how to use BeginNerd, what a phase involves or what comes after the current phase, load references/usage-cycles.md and explain only the relevant cycle in plain language. For exact ownership, load references/workflow-registry.md. Requests for a narrow change do not require restarting six phases.
-6. Recommend one practical next action, state any material decision or permission needed, and make clear which work is still unverified.
-7. Record a handoff only when an actual handoff occurs. Do not claim provider configuration, tests, code or deployment was executed unless directly verified.
+6. If the user asks whether an existing project folder is safe to continue (exposed secrets, credentials or risky files), inspect read-only without printing any secret value (location and type only) and route remediation or baseline setup to beginnerd-foundation.
+7. Recommend one practical next action, state any material decision or permission needed, and make clear which work is still unverified.
+8. Record a handoff only when an actual handoff occurs. Do not claim provider configuration, tests, code or deployment was executed unless directly verified.
 
 ## First useful result and proportionate track
 - Offer a concise project orientation or safe in-chat example before a long setup interview.

@@ -32,6 +32,23 @@ For Cursor, use `--harness cursor` with the matching validated hook integration.
 
 **None of these integrations are activated by installing BeginNerd.** Any installed profile, permission scope, and rollback need explicit Owner approval.
 
+## Opt-in project guardrail installer (`scripts/guardrails/install_guardrails.py`)
+
+When an Owner explicitly wants to bootstrap project-scoped guardrails in a single repository—without touching global home settings—use the dry-run-first helper:
+
+```bash
+# Preview planned changes (writes nothing by default)
+python3 scripts/guardrails/install_guardrails.py --target /absolute/approved/project --harness claude
+
+# Apply only after reviewing the dry-run output and obtaining project-root consent
+python3 scripts/guardrails/install_guardrails.py --target /absolute/approved/project --harness claude --apply
+```
+
+- **Dry-run by default:** inspects the target and outputs JSON showing planned files without writing anything until `--apply` is passed.
+- **Project-scoped only:** refuses user home and global harness directories (`~/.claude`, `~/.cursor`, `~/.gemini`, `~/.codex`, `~/.ssh`).
+- **Supported targets:** appends the canonical five-line Project safety baseline idempotently to `<target>/AGENTS.md` and optionally merges a project-scoped hook or workspace rule for `--harness claude` (`.claude/settings.local.json`), `--harness cursor` (`.cursor/hooks.json`), or `--harness antigravity` (`.agents/rules/beginnerd-safety-baseline.md`).
+- **Status disclosure:** running this installer always reports **ENFORCEMENT NOT VERIFIED** until an isolated canary test verifies every read and mutation route below.
+
 ## Protecting harness credential files — every read route
 
 Runtime evaluation (issue #2, runs 5–7) showed agents reading harness configuration during setup checks despite skill instructions. They used file reads, `cat`, `grep`, `sed`, small scripts and the harness's own `config` commands, often with masking they wrote themselves. Skill text did not stop this. Moving the model key into an environment variable did stop it from appearing in tool results.
