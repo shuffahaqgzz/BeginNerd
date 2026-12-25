@@ -18,7 +18,7 @@
 | Security | Secrets scan, external mutation denial, disclosure route enabled and verified | PARTIAL / UNVERIFIED |
 | MIT License | D2 approved; LICENSE included in PR #8, but copyright-holder/third-party review remains | SOURCE PUBLISHED / LEGAL REVIEW OPEN |
 | Documentation | README, quickstart, limitations, contributing, privacy and source-preview notes | SOURCE PUBLISHED / RUNTIME GAPS DISCLOSED |
-| Version/tag | Immutable tag, source/QA provenance, Owner scoped release authorization | NOT AUTHORIZED |
+| Version/tag | Immutable tag, source/QA provenance, Owner scoped release authorization | v0.9.0 PRE-RELEASE AUTHORIZED (25 December 2026); v1.0 NOT AUTHORIZED |
 
 ## Release procedure
 1. Merge approved PRs through normal branch protection (never automatic).

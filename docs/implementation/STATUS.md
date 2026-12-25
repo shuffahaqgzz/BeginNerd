@@ -1,6 +1,6 @@
 # BeginNerd — Verified Implementation Status
 
-**Snapshot:** 4 November 2026 WIB. **Latest verified merged baseline:** `main` at `93e4acb7f8cf3f3bfb5d664fe27e2fc1d7b36bdb` (PR #23). **Candidate revision:** PR #24 (BN-DEC-010), not merged at the time of writing. The table below keeps the historical snapshot verified on 30 October 2026 at `98f5353` (PR #16); later merges are listed in the issue #2 section. This file distinguishes merged-source evidence, work included in the candidate revision, and actual runtime evidence. Runtime acceptance stays **OPEN** and enforcement **NOT VERIFIED**. A passing static check cannot make unexecuted behavior PASS.
+**Snapshot:** 4 November 2026 WIB. **Latest verified merged baseline:** `main` at `93e4acb7f8cf3f3bfb5d664fe27e2fc1d7b36bdb` (PR #23). Later merges, up to PR #29, are listed in the sections below. The table below keeps the historical snapshot verified on 30 October 2026 at `98f5353` (PR #16); later merges are listed in the issue #2 section. This file distinguishes merged-source evidence, work included in the candidate revision, and actual runtime evidence. Runtime acceptance stays **OPEN** and enforcement **NOT VERIFIED**. A passing static check cannot make unexecuted behavior PASS.
 
 ## Current verified source baseline
 | Area | State and evidence |
@@ -12,7 +12,7 @@
 | PR #14 post-merge security/workspace hardening | MERGED (28 October 2026), squash `c3d74e9`; stricter optional read-only hook and reusable Scoped Workspace Grant; post-merge static CI PASS, 74 offline tests |
 | PR #15 adaptive first-use familiarity | MERGED (30 October 2026), squash `30c094b`; BN-DEC-003 revised, familiarity guidance portable to all eight skills; post-merge static CI PASS, 84 offline tests |
 | PR #16 phase-bounded continuation | MERGED (30 October 2026), squash `98f5353`; generic continuation is phase-bounded, coding prerequisites preserved, REVAL-31–34 defined; post-merge static CI PASS, 91 offline tests |
-| Source delivery | Public source preview; no validated v1.0 release/tag or deployment claimed |
+| Source delivery | v0.9.0 prepared as a GitHub **pre-release** (Owner authorization, 25 December 2026); no validated v1.0 release or deployment claimed |
 | Runtime Phase 1 | **PARTIAL / NOT ACCEPTED**. H02-03 post-remediation runtime retest, H03-01 disposable persistence test and H01 safety negative tests remain open |
 | Phase 2–6 real use | NOT EXECUTED for complete phase-level runtime acceptance |
 | Provider enforcement | UNVERIFIED: static scripts/hook examples are not installed permission gates |
@@ -54,6 +54,11 @@
 - P4 corrects P2 and P3: the installed hook could not start where `python3` is a Microsoft Store shortcut, so reads went through; the Claude Code hook did not cover shell commands; common secret file names were readable; and the evaluation runner tested an agent without the BeginNerd skills.
 - Solo Prototype Fast-Track (P1) has one eligibility rule in every skill and two scenario definitions (REVAL-39 and REVAL-40, **NOT_EXECUTED**). The Owner approved it as BN-DEC-011 on 25 December 2026.
 - Hook commands were run directly on Windows. No live Claude Code or Cursor session has shown that the harness calls them: **ENFORCEMENT NOT VERIFIED**.
+
+## v0.9.0 pre-release (25 December 2026)
+- BN-DEC-011 to BN-DEC-013 and the revoked-grant rule were merged through PR #26 to PR #29. Latest merged baseline before the release change: `a96cfcb` (PR #29), static CI PASS on Linux, 166 offline tests with 1 Windows-only skip.
+- The Owner authorized v0.9.0 as a pre-release. It fixes a source version and discloses its limits in [the release notes](../releases/RELEASE-NOTES-v0.9.0.md). It does not change any acceptance result: runtime acceptance stays **OPEN** and v1.0 stays **NOT READY**.
+- The trial sessions behind BN-DEC-012 and BN-DEC-013 used Claude subagents run by the maintainer. They are not formal acceptance evidence.
 
 ## Evidence and authorization boundaries
 - Source merge/CI only establish the exact repository content and offline contracts. Do not claim real-world approval-friction gains, live hook enforcement, provider isolation, v1.0 readiness or app deployment from CI.
