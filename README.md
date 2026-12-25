@@ -36,6 +36,8 @@ npx skills@latest add shuffahaqgzz/BeginNerd --list
 npx skills@latest add shuffahaqgzz/BeginNerd
 ```
 
+To stay on one fixed version, add its tag: `npx skills@latest add "shuffahaqgzz/BeginNerd#v0.9.0"`.
+
 Choose your agent and the skills you want. Project-scoped installation is the default. Already installed BeginNerd? Check the existing skill copies before updating or overwriting anything.
 
 Want to specify a harness directly? Pick **one** option:
@@ -106,7 +108,7 @@ We call that **Guided Building**.
 
 ## Where it stands
 
-BeginNerd is currently a **public source preview**. The eight skill packages and 32 workflow responsibilities are available in the repository, and static validation is in place. Real-world effectiveness, cross-harness behavior, optional provider integrations and enforceable tool permissions **still require independent runtime evidence**.
+BeginNerd **v0.9.0 is a pre-release**, not a finished 1.0. Read its [release notes and known limitations](docs/releases/RELEASE-NOTES-v0.9.0.md) first. The eight skill packages and 32 workflow responsibilities are available in the repository, and static validation is in place. Real-world effectiveness, cross-harness behavior, optional provider integrations and enforceable tool permissions **still require independent runtime evidence**.
 
 Read the [implementation status](docs/implementation/STATUS.md), [multi-harness guide](docs/setup/MULTI-HARNESS-ADOPTION.md), or [real-world test plan](docs/implementation/REAL-WORLD-E2E-VALIDATION.md) for the exact boundaries.
 

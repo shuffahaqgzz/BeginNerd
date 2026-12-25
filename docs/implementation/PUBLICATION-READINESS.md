@@ -12,10 +12,10 @@
 | Companion providers | Graphify project-isolated read/freshness, Hindsight consented retain→ack→recall→readback | UNVERIFIED |
 | Phase 2–6 acceptance | Per-phase real runtime cases and representative working product | NOT EXECUTED |
 | Supply chain & licensing | Dependency inventory, third-party license compatibility, secret scanning | NOT VERIFIED |
-| Public security contact | Private vulnerability reporting route configured and tested | PENDING OWNER SETUP |
+| Public security contact | Private vulnerability reporting route configured and tested | PENDING OWNER SETUP (not enabled when checked on 25 Dec 2026) |
 | Portable install/upgrade | Skills CLI discovery, isolated install, idempotence, rollback, no duplicate installs | PARTIAL / NOT FULLY VERIFIED |
 | Docs/examples | Quickstart, scope, prereqs, limitations, representative case and sanitized evidence | PARTIAL |
-| Version/release tag | Immutable source version, release notes and release readiness | SOURCE PUBLICATION AUTHORIZED; STABLE v1.0 NOT READY |
+| Version/release tag | Immutable source version, release notes and release readiness | SOURCE PUBLICATION AUTHORIZED; v0.9.0 PRE-RELEASE AUTHORIZED (25 Dec 2026); STABLE v1.0 NOT READY |
 | Deployment / operational readiness | Scoped deployment, rollback, monitoring and incident exercises on permitted environment | NOT EXECUTED |
 
 ## Acceptance procedure
