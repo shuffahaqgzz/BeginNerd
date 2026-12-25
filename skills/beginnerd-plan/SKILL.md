@@ -40,6 +40,7 @@ PLANNING-01–04 and Planning Readiness. **PLANNING-02 exclusively owns formal t
 - When the user explicitly accepted an enumerated first-version task/batch **and** a valid grant covers its project root, non-destructive local actions and task outcome, pass those existing permissions to the executor and start unblocked approved work without a new ceremonial "gas T0". If task or grant scope is missing, propose the *missing pieces together once* while keeping unaffected read-only planning useful.
 
 ## First-task handoff, not an extra go ritual
+- **Missing skill:** if the skill that owns the next step is not installed, name it, say how to install it and offer a proposal meanwhile ("When the skill that owns the next step is not installed" in references/agent-governance.md).
 - When the approved plan identifies the first unblocked slice, produce its outcome, acceptance, dependencies, allowed paths/actions and target executor.
 - **Check separately** whether scoped execution authorization and foundation prerequisites already exist: if yes, hand off promptly to the authorized beginnerd-implement/executor without asking for another "gas T0"; if not, request one precise local-write batch permission.
 - Planning does not code, and approved planning is never implicit execution authorization. Hand off only when the task, its design decisions, satisfied dependencies and execution authorization can all be named; Implementation checks them again before the first code write.

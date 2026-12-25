@@ -37,6 +37,8 @@ One modular skill covers SOLUTION-01–08 and Solution Design Readiness (interna
 
 ## Useful design progress with bounded decisions
 - **Solo Prototype Fast-Track:** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), keep design decisions brief inside `PRODUCT.md` or one short lean blueprint and skip formal G2 ceremony unless requested.
+- **Missing skill:** if the skill that owns the next step is not installed, name it, say how to install it and offer a proposal meanwhile ("When the skill that owns the next step is not installed" in references/agent-governance.md).
+- Ask for the build approach and the first task batch in one question when Planning can already describe that task.
 - For low-risk, reversible design choices, recommend one justified default plus a concise alternative and deliver the applicable blueprint without repeated questions.
 - If the user confirms an already described material recommendation, record the bounded decision once; an unspecified "continue" does not approve unknown technology, security, hosting, costs or architecture changes. Research host compatibility when it influences solution design, while keeping final external activation in Release.
 ## Boundaries

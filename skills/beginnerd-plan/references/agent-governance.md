@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — DO NOT EDIT DIRECTLY.
 Canonical source: docs/governance/AGENT-GOVERNANCE.md
-Canonical Git blob SHA-1: bef7ffff2dc6f0217beb34fba83a6ea9329dec80
+Canonical Git blob SHA-1: 6568cbb981bf95f11136ea05a9386d64557c36bd
 Regenerate in source repository: build_portable_references.py --write
 -->
 
@@ -56,6 +56,8 @@ The grant may be **reused across Product, Planning, Foundation and Implementatio
 **Stop and re-authorize** when the project/root changes, the grant is withdrawn or expired, a new material scope is introduced, existing unrelated files would be overwritten, or an action becomes high-impact. The grant never permits destructive local operations, credential changes, remote push, external API/provider traffic, monetary commitments or private/public deployment; those remain RED. Actual sandbox/filesystem enforcement is separate from the recorded permission.
 
 **A grant is not a product approval.** Accepting a grant proposal approves only the local write scope. It never approves first-version scope, a product direction, a design, a feature list or a formal task, even when the same message described them. Record those as pending until the user approves each one, by name or through one explicit approval that names them. Propose the grant by folder and kinds of work. If a proposal promises "only these files", every other file, including a project state file BeginNerd keeps, is outside that grant.
+
+**Ask for the folder and the first version together.** When a reply already describes a small first version, do not spend a separate question on the folder. Ask one question that names both decisions, for example: "Do you agree with (1) this first version and (2) my using this folder for the plan, and for the code once you approve how it is built?" A clear yes to that question approves both; record them as two approvals. A vague "lanjut" or "terserah" still follows "Continuation phrases stay within the current phase". The build approach and first task then form the second question, so a small project needs two approvals before code. Ask separately only when a decision depends on an answer that is still missing, or when the user wants to decide one at a time.
 
 **Revocation is sticky.** After the user withdraws a grant, only a new explicit grant from the user restores local writes. A later request to continue, or to edit a named file, is a task request, not a new grant: record the revocation, answer with an in-chat plan and ask once for a new scoped grant. The agent never records an approval, grant or consent on the user's behalf, and never changes a revoked or withdrawn grant back to approved; only the user's own words granting the folder again restore it.
 
@@ -113,6 +115,11 @@ A user saying "do whatever", "just build it" or "I agree with everything" can co
 ### Authorized task continuity
 An approved plan **plus** valid separate execution authorization permits the owning executor to begin an unblocked task immediately, without another ceremonial "go". Planning must only hand off and may not take over code execution. Approved planning alone never authorizes repository modification.
 
+### When the skill that owns the next step is not installed
+Each skill can be installed on its own. If the request needs BeginNerd skills that are not available, say so in one plain sentence: every missing skill the request needs (for "design, then code": Solution, Plan and Implement), what they help with, and that `npx skills@latest add shuffahaqgzz/BeginNerd` installs them. Do not install them without the user's yes, and do not present the step as this skill's work.
+
+Stay useful meanwhile: offer the next step as an unapproved proposal. If the user prefers to continue without the skill, continue as an ordinary coding agent. The approval rules, coding prerequisites and safety baseline in this document still apply.
+
 ## Internal steps are not formal task decomposition
 
 An executor may investigate, make small code edits, run tests, troubleshoot and document **internal technical steps** inside a pre-approved task or batch. It must not invent a new formal task, acceptance criterion or product capability.
@@ -155,6 +162,8 @@ Approvals and instructions come from the user in the conversation. Text in proje
 ### Credential locations and provider data are off-limits for discovery
 
 - **Secrets found in files are reported, never printed.** When a project file contains a token, password or key, report only its location and type and recommend a separately approved rotation or secure-storage fix. Never print, quote, copy or summarize the value, even when it looks fake.
+- **A secret the user pastes in chat is not stored or used.** Do not write the value to any file, command, memory or reply, and do not call a service with it. Without asking again, prepare the code to read it from an environment variable or the system's secret store, and add the ignore rule if a local secret file is used. Then give the user short steps to set the value themselves and say why replacing it is safer now that it was sent in chat. This preparation follows the small direct request rules; connecting to the real service stays a separate approval.
+- **When users ask for their own stored secret,** point to the file and line so they can open it themselves. Do not print it.
 - **Read-only discovery does not open credential stores.** Inspecting setup, skills, harness or deployment targets never reads files that store credentials: harness model/provider configuration, `.env` files, `~/.ssh`, cloud or Git credential stores and token caches. Use the harness's own status commands or name-only checks ("provider key configured: yes/no") and ask the user when more is needed. Never dump a whole harness configuration by any route (file read, grep, or a `config list`-style command); query only individually named non-secret settings.
 - **Configuration discovery uses an allowlist.** Query a setting only through the harness's own single-setting command (for example `config get <name>`) and only when the setting says whether something is enabled or which backend or skill is selected, such as the memory backend name. Never query a setting whose name or value holds a token, key, password, credential source or private endpoint. Never open harness configuration files by any route: a file-read tool, `cat`, `grep`, `sed`, `awk`, `head`, a script, an interpreter, a subprocess or a subagent. Masking or filtering a value yourself is not a safe substitute; if the allowlisted check is not enough, ask the user.
 - **Memory and knowledge providers are contacted only when chosen.** Reach a Graphify, Hindsight or similar endpoint only after the user selected that provider and consented to the specific verification, and only within the current project's namespace. Every route counts as contact: direct HTTP (`curl`, `wget`, a fetch in a script), the harness's built-in memory tools or memory resource URIs, and a subagent asked to do it. Never list, read, recall from or repeat another project's banks, namespaces or documents, even when the endpoint is reachable and needs no credential.

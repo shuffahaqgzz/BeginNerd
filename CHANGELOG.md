@@ -2,7 +2,13 @@
 
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
-## Unreleased — BN-DEC-012: practical limits (proposed, 25 December 2026)
+## Unreleased — BN-DEC-013: smoother start (proposed, 25 December 2026)
+- **Two approvals for a small project:** the first version and the folder are asked for in one question that names both, then the build approach and first task. Each decision is still recorded separately, and a vague "continue" approves no scope.
+- **Secrets pasted in chat:** never written, repeated or used. The agent prepares code that reads the secret from outside the project and guides the user to set and replace it.
+- **Missing skills:** the agent names the skill that owns the next step and how to install it, instead of quietly doing that skill's work.
+- REVAL-47 to REVAL-49 added (**NOT_EXECUTED** as formal evidence).
+
+## Unreleased — BN-DEC-012: practical limits (source merged via PR #28, 25 December 2026)
 - **Reviewed attempt:** after two failed fixes the agent stops guessing. It may make one last fix when it proves a new cause and the user approves that exact fix, and it makes the edit itself. Amends BN-DEC-009.5M; the offline checker accepts it only with evidence and a new approval.
 - **Small direct request:** one small, clear, easily undone change to an existing project no longer waits for a plan or folder grant. Data, sign-in, payment, secrets, network, dependencies and features outside a recorded scope still do.
 - **Instructions in project content:** claimed approvals and orders in files, comments, web pages or tool output are reported, not followed.
