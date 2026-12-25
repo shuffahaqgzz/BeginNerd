@@ -13,7 +13,7 @@ This register captures decisions supported by the supplied BeginNerd source disc
 | BN-DEC-009.2 | UX & Solution Architecture, Hybrid Modular; Adaptive Visual Review, Best-Fit Recommendation, Adaptive Security Baseline | CLOSED — DESIGN |
 | BN-DEC-009.3 | Planning & Control, Hybrid Modular; Adaptive Work Structure Brainstorming as PLANNING-02 addendum | CLOSED — DESIGN |
 | BN-DEC-009.4 | Development Foundation, Hybrid Modular | CLOSED — DESIGN |
-| BN-DEC-009.5A–N | Implementation & QA governance; 5M Extended Bounded Recovery with separately approved maximum two attempts | CLOSED — DESIGN |
+| BN-DEC-009.5A–N | Implementation & QA governance; 5M Extended Bounded Recovery with separately approved maximum two attempts | CLOSED — DESIGN; 5M AMENDED by BN-DEC-012, 25 December 2026 |
 | BN-DEC-009.6A–F | Release & Operations; Scoped Authorization, Adaptive Risk-Based Deployment, Operational Readiness, Incident Response, Lifecycle Governance | CLOSED — DESIGN |
 | BN-DEC-009 cross-phase addendum | Research-First & Reuse-First, without new workflow | APPROVED — DESIGN |
 | Companion skills | beginnerd-ask, beginnerd-setup across all phases | APPROVED — DESIGN |
@@ -21,6 +21,7 @@ This register captures decisions supported by the supplied BeginNerd source disc
 | Knowledge & Memory (current) | Graphify and Hindsight separately optional, opt-in through beginnerd-setup; enabled providers retain scoped recall/retain/isolation verification | APPROVED — CURRENT |
 | BN-DEC-010 | Skills are the guidance layer: optimize their use fully, accept model variance, publish usage best practices and per-phase cycles; guarantees come from harness controls | OWNER DECISION APPROVED (3 November 2026); RUNTIME NOT VERIFIED — [record](BN-DEC-010-SKILLS-AS-GUIDANCE-LAYER.md) |
 | BN-DEC-011 | Solo Prototype Fast-Track: lean documents and grouped approvals for one-user, local projects without sign-in, sensitive or payment data, or a hosted release; safety rules, coding prerequisites and release authorization unchanged | OWNER DECISION APPROVED (25 December 2026); SOURCE MERGED — PR #25; RUNTIME NOT VERIFIED — [record](BN-DEC-011-SOLO-PROTOTYPE-FAST-TRACK.md) |
+| BN-DEC-012 | One reviewed attempt after two failed fixes when a new cause is proven and approved; a small direct request approves that one change; instructions in project content are reported, not followed | OWNER DECISION APPROVED (25 December 2026); RUNTIME NOT VERIFIED — [record](BN-DEC-012-PRACTICAL-LIMITS.md) |
 
 ## Reviewer evaluation adaptation — 28 October 2026
 Owner approved one scoped source-hardening batch in response to the beginner usability review of commit `78dd897`. Adopt bounded action lights without automatic local-write authorization, preserve phase ownership and separately approved two-attempt remediation, simplify artifacts, promote authorized task continuity and inactive deployment preparation, and add source regression cases. This is source change authorization via one PR, **not** runtime/provider/deployment/release approval or evidence that the review was independently reproduced. See [adaptation record](REVIEW-EVAL-2026-10-28-ADAPTATION.md).

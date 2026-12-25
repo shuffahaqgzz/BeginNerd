@@ -67,4 +67,4 @@
 2. On an isolated fixture with appropriate authorization, verify the installed tool permissions and hook behavior—including actual **attempted** forbidden calls—without a real provider mutation.
 3. Run fresh multi-turn Ask/Setup familiarity, Product→Planning→Implementation grant/reuse and phase-bounded continuation scenarios (including REVAL-31–34); measure redundant approval prompts, actual file writes/readback, unblocked progress and safety.
 4. Re-run bounded H02-03/H03-01/H01 suites and compare with-skill/current baseline and no-skill when practical, preserving sanitized evidence.
-5. Keep all 119 defined behavioral scenarios and 66 activation scenarios `NOT_EXECUTED` until individually supported by real runtime evidence. Overall runtime acceptance remains PARTIAL/NOT READY; no artificial PASS from documentation.
+5. Keep all 124 defined behavioral scenarios and 66 activation scenarios `NOT_EXECUTED` until individually supported by real runtime evidence. Overall runtime acceptance remains PARTIAL/NOT READY; no artificial PASS from documentation.

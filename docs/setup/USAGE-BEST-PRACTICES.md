@@ -60,6 +60,8 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
   - asking the agent to save notes.
 - **Expect one question, not many.** A good BeginNerd agent groups the open decisions into a single approval request. If it asks for every file, remind it about the grant.
 - **Revoke clearly and check that it stuck.** "Izin folder ./laundrykos gue cabut" should stop all writes, except that the agent marks the recorded permission as revoked so a later session does not rely on it. Only your own words granting the folder again restore them. Asking for an edit or saying "continue" does not.
+- **Just ask for small changes.** "Fix this typo" or "add a delete button to each item" is enough: a small, clear, easily undone change needs no plan or folder permission. The agent still asks first when data, sign-in, payment, the internet or a new component is involved.
+- **Be wary of files that talk to the agent.** The agent should report notes or comments that claim your approval or ask it to send data, and wait for your answer.
 - **Prefer project scope for any configuration change**, and name the exact setting when you approve a global one.
 
 ## 5. Check outcomes instead of trusting claims
@@ -74,7 +76,7 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
 
 1. Stop it and say plainly what was wrong. If a file write was involved, revoke the grant.
 2. If a secret was shown, treat it as exposed: rotate it, and move it out of readable files.
-3. After a declared failure, approve each corrective attempt separately. BeginNerd allows at most two per issue before stopping for review.
+3. After a declared failure, approve each corrective attempt separately. BeginNerd stops after two per issue. It may make one last fix if it shows you a proven new cause and you approve that exact fix.
 4. If the same mistake repeats, move that rule down a layer: from skill to AGENTS.md, or from AGENTS.md to a harness control.
 
 ## 7. End-to-end checklist
@@ -88,6 +90,6 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
 | Solution | Material technology, data and security decisions approved |
 | Plan | Formal task batch approved; tests planned; first task identified |
 | Foundation | Environment verified by running it; secrets reported by location only |
-| Implement | Four prerequisites named before code; real test output; at most two approved recovery attempts |
+| Implement | Four prerequisites named before code; real test output; at most two approved recovery attempts, plus one for a proven new cause |
 | Release | Separate approval naming target, version, audience, data, cost and rollback; live verification |
 | Operations | Real measurements and feedback go back to Product |

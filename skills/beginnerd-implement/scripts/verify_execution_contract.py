@@ -62,12 +62,18 @@ def evaluate(payload):
     rec = payload.get("recovery")
     if rec:
         attempts = rec.get("attempts", [])
+        # BN-DEC-012: one last attempt after two failures needs evidence of a new cause.
+        cause = rec.get("reviewed_cause") or {}
+        reviewed = bool(
+            rec.get("new_attempt") and isinstance(attempts, list) and len(attempts) == 2
+            and cause.get("evidence_ref") and cause.get("why_previous_attempts_failed")
+        )
         if not isinstance(attempts, list):
             errors.append("INVALID_RECOVERY_HISTORY")
-        elif len(attempts) >= 2 and any(a.get("result") == "FAILED" for a in attempts[-1:]):
+        elif not reviewed and len(attempts) >= 2 and any(a.get("result") == "FAILED" for a in attempts[-1:]):
             errors.append("RECOVERY_HARD_STOP_REVIEW_REQUIRED")
         if rec.get("new_attempt"):
-            if len(attempts) >= 2:
+            if len(attempts) >= 2 and not reviewed:
                 errors.append("RECOVERY_MAX_TWO_ATTEMPTS")
             approval = rec.get("per_attempt_approval_ref")
             if not approval:

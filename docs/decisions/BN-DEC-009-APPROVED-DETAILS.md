@@ -39,6 +39,8 @@ This page preserves the decisions whose outcomes are explicitly supported by the
 ### Operational interpretation of 5M
 A remediation attempt is one approved corrective approach after verification declares a failure. Record proposed scope and risks, request approval for attempt 1, execute/test/evaluate, request separate approval for attempt 2 if required. If attempt 2 fails: HARD STOP / HOLD / REVIEW_REQUIRED. Never bypass through agent rotation, changed branches, renamed problems, or hidden additional strategies. Independent tasks may continue only where already approved and safe. Return changes to formal work structure to PLANNING-02.
 
+**Amended 25 December 2026 by [BN-DEC-012](BN-DEC-012-PRACTICAL-LIMITS.md):** one further reviewed attempt is allowed for a proven new cause whose exact fix the Owner approves.
+
 ### Enforcement checkpoints
 Pre-execution: task registry, dependencies, authorization and acceptance. During execution: no drift, unauthorized delegation or unapproved recovery. Post-execution: diff, tests, evidence and exact truthful status. Design of these tests is approved; execution in this repository has not been demonstrated.
 

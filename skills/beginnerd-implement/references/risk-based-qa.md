@@ -6,7 +6,7 @@
 2. Prioritize critical authorization/data integrity/security/transaction flows and negative/failure cases before supporting details.
 3. Run repeatable automated tests where feasible (unit/integration/contract/E2E), plus necessary manual/browser exploration; Playwright MCP exploration does NOT replace persistent regression tests.
 4. Capture command, environment, source SHA, expected/observed outcome, actual failures and sanitized logs; do not upgrade PLANNED/IMPLEMENTED to PASS.
-5. Assess defects and required fixes; after a declared failure any corrective remediation uses separately approved attempt budget (max 2).
+5. Assess defects and required fixes; after a declared failure any corrective remediation uses separately approved attempt budget (max 2, plus one reviewed attempt for a proven new cause).
 6. Report findings, unsatisfied critical controls, partial scope and independent accepted/blocked tasks truthfully.
 
 **Output:** QA matrix with actual per-test verdicts and coverage gaps; not a paper-only PASS.
