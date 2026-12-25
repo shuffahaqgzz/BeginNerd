@@ -2,7 +2,7 @@
 
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
-## Unreleased — P0–P4: Windows support, Fast-Track, guardrail installer and evaluation runner (branches not merged, 25 December 2026)
+## Unreleased — P0–P4: Windows support, Fast-Track, guardrail installer and evaluation runner (proposed, 25 December 2026)
 - **P0:** `.gitattributes` enforces LF so reference checks pass on Windows; the read-only hook accepts absolute local-drive paths.
 - **P1:** Solo Prototype Fast-Track reduces documents for small local projects without changing safety, coding prerequisites or release authorization; long SKILL.md paragraphs are split.
 - **P2:** opt-in, dry-run-first `install_guardrails.py`; beginnerd-ask routes project-safety questions to beginnerd-foundation.
