@@ -1,6 +1,6 @@
 ---
 name: beginnerd-solution
-description: Use this skill to design application journeys, navigation, architecture, data models, application programming interfaces, integrations, researched technology choices, security and user interfaces, and to review Solution Design Readiness for an approved product scope.
+description: Use this skill to choose or design how a product will work before it is built, such as user flow and navigation, architecture, data model, application programming interfaces, integrations, comparison of technologies such as databases, security and user interface, or to review Solution Design Readiness. Not for a small app that one product proposal already covers, and not for writing the code.
 ---
 
 # BeginNerd Solution — User Experience and Solution Architecture

@@ -3,6 +3,8 @@
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
 ## Unreleased
+- **BN-DEC-016 (proposed): skill descriptions in the user's words.** In the first Antigravity session the agent was offered the skills, opened none and wrote a pasted password to a file. Descriptions now start from what a user says, and a pasted secret or a small change to an existing program points to `beginnerd-implement`. Eight activation cases added (**NOT_EXECUTED** as formal evidence).
+- **Comparison repeated on the shorter skills:** passed on Claude, 8.77 with the skills and 8.33 without. The opening instruction told the agent to check for a fitting skill, so it does not show that the skills open on their own.
 - **BN-DEC-015 (Owner decision): shorter skills.** The comparison with and without the skills did not pass, so v1.0 is held. In response, a small project needs one question before code, approved work is finished before the agent reports, steps for the user come in one message, test files stay in the project folder, and the governance contract is about a third shorter. No safeguard was removed. REVAL-50 to REVAL-52 added (**NOT_EXECUTED** as formal evidence).
 - **BN-DEC-014 (Owner decision):** v1.0 scope and release evidence. Claude Code, Codex and Antigravity are the supported agents, and a comparison with and without the skills comes first and can hold the release. Documentation only; no skill behavior changed.
 

@@ -1,6 +1,6 @@
 ---
 name: beginnerd-release
-description: Use this skill to assess release candidates, request scoped deployment authorization, carry out controlled deployment, verify live operation, monitor user outcomes, handle incidents and evaluate maintenance risks without automatic provider changes.
+description: Use this skill when the user wants to put an app or page online, share it as a link, open it from other people's phones, or update or take down something already published. Also covers release candidates, deployment plans and authorization, controlled deployment, checking the live version, monitoring, incidents and maintenance risks. Publishes nothing without separate permission.
 ---
 
 # BeginNerd Release — Release and Operations

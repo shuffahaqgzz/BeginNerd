@@ -1,6 +1,6 @@
 ---
 name: beginnerd-plan
-description: Use this skill to develop a product delivery roadmap, brainstorm and approve proportionate formal work packages and tasks, create a risk-based testing strategy, manage documentation changes, and assess Planning Readiness.
+description: Use this skill to split an approved product into a roadmap, milestones, formal work packages, tasks and dependencies, to create a risk-based testing strategy, to manage documentation changes, or to assess Planning Readiness. Not for a single change or a small app that one product proposal already covers.
 ---
 
 # BeginNerd Plan — Planning and Control

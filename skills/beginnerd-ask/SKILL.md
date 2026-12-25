@@ -1,6 +1,6 @@
 ---
 name: beginnerd-ask
-description: Use this skill when a BeginNerd user asks where to start, what to do next, what a project decision means, which workflow owns a request, or how to continue from verified existing context. Explain and route without performing lifecycle work.
+description: Use this skill when the user does not know what to do next, wants to continue a project from where it stopped, asks how BeginNerd works, or asks what a status, phase or earlier decision means. Explains in plain language and points to the skill that owns the request. Does not plan, write code or publish.
 ---
 
 # BeginNerd Ask — Your Project Guide

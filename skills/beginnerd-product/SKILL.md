@@ -1,6 +1,6 @@
 ---
 name: beginnerd-product
-description: Use this skill to discover and validate a product problem, interview prospective users, define product requirements and acceptance criteria, prioritize a minimum viable product, capture technical constraints, and assess Product Baseline Readiness without implementing an application.
+description: Use this skill when someone has an idea for an app, tool or website that does not exist yet, even if they only say "I want an app for my shop" or "I can't code, where do I start?". Proposes a small first version and asks one question before any code. Also covers checking the user's problem, interviewing prospective users, product requirements, acceptance criteria, minimum viable product scope and Product Baseline Readiness. Not for changing a program that already exists.
 ---
 
 # BeginNerd Product — Product Foundation

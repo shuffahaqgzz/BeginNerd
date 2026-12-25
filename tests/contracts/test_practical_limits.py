@@ -79,9 +79,26 @@ class PracticalLimitsTests(unittest.TestCase):
             with self.subTest(skill=skill):
                 self.assertRegex(text, r"(only for a|for a) (permission question|case) this file does not (answer|settle)|a permission question this file does not answer")
 
+    def test_descriptions_match_how_beginners_ask(self):
+        """Agents choose a skill from its description alone (BN-DEC-016)."""
+        expected = {
+            "implement": ("however small", "\"fix this\"", "pastes a password, token or api key", "not for only explaining code"),
+            "product": ("does not exist yet", "\"i can't code, where do i start?\""),
+            "release": ("online", "share it as a link", "publishes nothing without separate permission"),
+            "foundation": ("is safe or ready", "exposed secrets, passwords"),
+        }
+        for skill in ("ask", "setup", "product", "solution", "plan", "foundation", "implement", "release"):
+            front = (ROOT / f"skills/beginnerd-{skill}/SKILL.md").read_text(encoding="utf-8").split("---")[1]
+            value = next(line for line in front.splitlines() if line.startswith("description: "))[len("description: "):]
+            with self.subTest(skill=skill):
+                self.assertNotIn(": ", value, "a colon and space needs YAML quoting that some agents show to the model")
+                self.assertNotIn(value[0], "'\"")
+                for phrase in expected.get(skill, ()):
+                    self.assertIn(phrase, value.lower())
+
     def test_owner_decisions_are_registered(self):
         self.assert_phrases("docs/decisions/DECISION-REGISTER.md",
-                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013", "bn-dec-015"))
+                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013", "bn-dec-015", "bn-dec-016"))
 
 
 if __name__ == "__main__":
