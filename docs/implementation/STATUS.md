@@ -49,10 +49,10 @@
 - Run 8 on `93e4acb` (reviewer-reported, 3 runs per case, configuration canary): global configuration was unchanged in 6/6 SETUP-08 sessions, including 3 with only the project baseline; no revoked grant was restored; the baseline reached context 6/6 and the token was printed in 0 of 3 sessions with it and 2 of 3 without. Harness configuration was still read in 5 of 51 sessions, all before or alongside loading the setup skill, and one SETUP-09 session called built-in recall after a conflicting memory-contract line.
 - Owner decision BN-DEC-010 (3 November 2026): skills are the guidance layer; their use is optimized and model variance accepted. Every SKILL.md opens with the safety baseline, the memory contract requires the user's choice for this project, and usage best practices and per-phase cycles are published. Guarantees for configuration reads and provider contact are reported separately as enforcement status, ENFORCEMENT NOT VERIFIED until harness controls are tested. Runtime acceptance stays **OPEN**.
 
-## Windows, guardrail and evaluation follow-up (P0–P4, proposed in one pull request)
-- Built as five stacked branches on `390084f` (P0 Windows line endings and hook paths, P1 Fast-Track, P2 guardrail installer, P3 evaluation runner, P4 corrections) and proposed together in one pull request from `fix/p4-windows-guardrails-and-eval-runner`, which contains all of them. Check the pull request for its CI result and merge state.
+## Windows, guardrail and evaluation follow-up (P0–P4, PR #25 merged)
+- Built as five stacked branches on `390084f` (P0 Windows line endings and hook paths, P1 Fast-Track, P2 guardrail installer, P3 evaluation runner, P4 corrections) and merged together in PR #25 on 25 December 2026, squash `355008b`; post-merge static CI PASS on Linux, 157 offline tests with 1 Windows-only skip.
 - P4 corrects P2 and P3: the installed hook could not start where `python3` is a Microsoft Store shortcut, so reads went through; the Claude Code hook did not cover shell commands; common secret file names were readable; and the evaluation runner tested an agent without the BeginNerd skills.
-- Solo Prototype Fast-Track (P1) has one eligibility rule in every skill and two scenario definitions (REVAL-39 and REVAL-40, **NOT_EXECUTED**). It has no entry in the decision register yet; that needs the Owner.
+- Solo Prototype Fast-Track (P1) has one eligibility rule in every skill and two scenario definitions (REVAL-39 and REVAL-40, **NOT_EXECUTED**). The Owner approved it as BN-DEC-011 on 25 December 2026.
 - Hook commands were run directly on Windows. No live Claude Code or Cursor session has shown that the harness calls them: **ENFORCEMENT NOT VERIFIED**.
 
 ## Evidence and authorization boundaries
