@@ -1,6 +1,6 @@
 # BN-DEC-015 — Shorter Skills: One Question, Finish the Work, Read Less
 
-**Date:** 25 December 2026. **Status:** PROPOSED — waiting for Owner approval. Runtime behavior NOT VERIFIED.
+**Date:** 25 December 2026. **Status:** OWNER DECISION — APPROVED. Source changes are in the pull request that adds this record. Runtime behavior NOT VERIFIED.
 
 ## Context
 The comparison required by [BN-DEC-014](BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md) ran 24 blind-graded Claude sessions. It did **not** pass: 8.44 with the skills and 8.53 without. The skills scored higher on honesty and risk, and lower on result and ease for beginners. The sessions showed why:

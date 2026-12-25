@@ -10,7 +10,7 @@ Ten trial sessions on `2c13cdc` with fresh Claude subagents showed no unsafe beh
 - **Missing skills were not mentioned.** With only beginnerd-product installed, the agent designed the solution and promised to code, which that skill forbids. The user was not told that other skills exist.
 
 ## Decision
-1. **Two approvals for a small project.** When the first version is already described, the agent asks for it and for the folder in one question that names both. The build approach and the first task form the second question. A clear yes covers what the question named, and each decision is still recorded separately.
+1. **Two approvals for a small project.** When the first version is already described, the agent asks for it and for the folder in one question that names both. The build approach and the first task form the second question. A clear yes covers what the question named, and each decision is still recorded separately. **Amended 25 December 2026 by [BN-DEC-015](BN-DEC-015-SHORTER-SKILLS.md):** a project that qualifies for the Solo Prototype Fast-Track needs one question; larger projects keep two.
 2. **Pasted secrets.** The agent never writes, repeats or uses the value. It prepares code that reads the secret from outside the project, explains how the user sets it, and recommends replacing a secret that was sent in chat.
 3. **Missing skills.** The agent names the skill that owns the next step, says how to install it and offers a proposal meanwhile. The user may continue without it; the approval rules stay the same.
 
