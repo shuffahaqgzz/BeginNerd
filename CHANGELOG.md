@@ -3,7 +3,7 @@
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
 ## Unreleased
-Nothing yet.
+- **BN-DEC-014 (Owner decision):** v1.0 scope and release evidence. Claude Code, Codex and Antigravity are the supported agents, and a comparison with and without the skills comes first and can hold the release. Documentation only; no skill behavior changed.
 
 ## 0.9.0 — pre-release (25 December 2026)
 First tagged version, published as a GitHub pre-release. **Not v1.0:** runtime acceptance is still PARTIAL and enforcement NOT VERIFIED. Read the [release notes and known limitations](docs/releases/RELEASE-NOTES-v0.9.0.md). The entries below are everything it contains, newest first.

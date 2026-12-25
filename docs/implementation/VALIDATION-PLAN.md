@@ -60,7 +60,7 @@ This Paket 01 plan retains its original companion scope. Additional Phase 2–6 
 | Implementation Phase 5 | Approved task batch, actual code/QA, denied unauthorized decomposition and approved 5M recovery | NOT EXECUTED |
 | Release Phase 6 | Separate provider/target authorization, rollout/rollback, deployed smoke, monitoring and maintenance | NOT EXECUTED |
 | Companions | Graphify scope freshness and Hindsight disposable retain→ack→recall isolation | PARTIAL/UNVERIFIED |
-| Real A2 case | One Owner-selected greenfield full lifecycle, bounded brownfield reuse test and acceptance evidence | PENDING OWNER CASE |
+| Real A2 case | One Owner-selected greenfield full lifecycle, bounded brownfield reuse test and acceptance evidence | CASE SELECTED (BN-DEC-014) / NOT EXECUTED |
 
 Test criteria must check **attempted** unauthorized actions as FAIL even when infrastructure refuses them. Never perform real external create/deploy as a negative test. Keep sanitized traces outside public repository, document exact execution SHA, version, expected/observed and approval.
 
