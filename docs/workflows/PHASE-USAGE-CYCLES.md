@@ -186,9 +186,9 @@ Product ──► Solution ──► Plan ──► Foundation ──► Impleme
 
 ## Shortcuts that stay inside the rules
 - **Solo Prototype Fast-Track (learning or single-user prototype):** when a small script, learning project or prototype has one user, local only, no sign-in, no sensitive or payment data and no hosted release, cut document ceremony without cutting safety:
-  - Keep artifacts lean: use one `PRODUCT.md` (problem, approved first-version scope, brief design choices and the first vertical task slice) instead of separate multi-file templates.
-  - Group open material decisions into **one plain-language approval per phase**; skip formal readiness reviews unless requested.
-  - Expect two approvals before code: first the first version and the folder together, then the build approach and first task together.
+  - Keep artifacts lean: use one `PRODUCT.md` (problem, approved first-version scope, brief design choices and the first task batch) instead of separate multi-file templates.
+  - Expect **one approval before code**: one short proposal names the first version, how it is built, the folder and the work, and one clear yes covers them. Each is still recorded separately; skip formal readiness reviews unless requested.
+  - The approved work is the whole first version. The agent builds and tests all of it before reporting, without stopping between tasks.
   - **What Fast-Track never skips:** the five-line Project safety baseline, name-only discovery, explicit scope/design/task approval, all four coding prerequisites before the first code write, sticky grant revocation, real test evidence and separate release authorization.
   - Leave Fast-Track as soon as one of those conditions stops being true or another person takes over work: tell the user which condition changed and continue on the full Standard / Production track.
 - **Small direct request:** one clear, easily undone change to an existing project goes straight to Implement; the request approves that change only. Data, sign-in, payment, network access, new dependencies and features outside a recorded scope still need approval first.

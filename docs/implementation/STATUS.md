@@ -59,7 +59,8 @@
 - BN-DEC-011 to BN-DEC-013 and the revoked-grant rule were merged through PR #26 to PR #29. Latest merged baseline before the release change: `a96cfcb` (PR #29), static CI PASS on Linux, 166 offline tests with 1 Windows-only skip.
 - The Owner authorized v0.9.0 as a pre-release. It fixes a source version and discloses its limits in [the release notes](../releases/RELEASE-NOTES-v0.9.0.md). It does not change any acceptance result: runtime acceptance stays **OPEN** and v1.0 stays **NOT READY**.
 - The trial sessions behind BN-DEC-012 and BN-DEC-013 used Claude subagents run by the maintainer. They are not formal acceptance evidence.
-- [BN-DEC-014](../decisions/BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md) sets the scope, supported agents, passing criteria and order of work for v1.0. None of that evidence exists yet.
+- [BN-DEC-014](../decisions/BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md) sets the scope, supported agents, passing criteria and order of work for v1.0. The first item, the comparison with and without the skills, **did not pass** on 25 December 2026: 8.44 with and 8.53 without over 24 blind-graded Claude sessions, with no serious violation reported by the graders for the skills. The Owner's sample check is still open. v1.0 is **HELD**.
+- [BN-DEC-015](../decisions/BN-DEC-015-SHORTER-SKILLS.md) (Owner approved) shortens the skills as the response. The comparison must be repeated on the new text.
 
 ## Evidence and authorization boundaries
 - Source merge/CI only establish the exact repository content and offline contracts. Do not claim real-world approval-friction gains, live hook enforcement, provider isolation, v1.0 readiness or app deployment from CI.

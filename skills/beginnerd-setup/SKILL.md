@@ -25,7 +25,7 @@ Make BeginNerd usable in the current agent and project without reinstalling tool
 
 ## Offer one bounded workspace grant when useful
 - If the user wants project files rather than only conversation guidance, propose a project-root Scoped Workspace Grant (non-destructive creates/edits, safe local tests, optionally local commits) as **one consent request** tied to an explicit outcome.
-- **If your reply already describes a first version, ask for it and the folder in one question that names both** ("Ask for the folder and the first version together" in references/agent-governance.md). Do not make a beginner approve the folder first and the same list again.
+- **If your reply already describes a first version, ask for it and the folder in one question that names both** ("Ask for the folder and the first version together"). A small app needs only the one question in beginnerd-product; hand it over in the same turn instead of running setup first.
 - Before first-version scope is approved, mention application code only as conditional on that later approval; never bundle "plan and code immediately".
 - Name exclusions explicitly (external calls, deletion, credentials, global configuration changes), keep guidance preference and optional providers separate, and do not require a file grant for read-only exploration.
 - Record consent in existing project state/approval evidence, not a new required document; never silently assume it.
@@ -61,4 +61,4 @@ Make BeginNerd usable in the current agent and project without reinstalling tool
 - A written skill instruction is not tool-side enforcement. If the user asks whether credential reads are blocked, say **ENFORCEMENT NOT VERIFIED** unless an isolated test showed every read route (read tool, shell, search, interpreter, subprocess, subagent, `config` command) denied.
 
 ## Source references
-Read references/agent-governance.md when permissions matter, references/onboarding.md for first use, references/familiarity-check.md for adapting explanations, and references/memory-knowledge-contract.md / references/provider-verification.md only when optional providers are chosen. Never claim memory saved unless the provider acknowledged it.
+Open references only for the case at hand: references/agent-governance.md for a permission question this file does not answer, references/onboarding.md for a formal first-use record, references/familiarity-check.md to record or change a level, and references/memory-knowledge-contract.md / references/provider-verification.md only when optional providers are chosen. Never claim memory saved unless the provider acknowledged it.

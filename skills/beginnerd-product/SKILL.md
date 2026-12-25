@@ -15,46 +15,39 @@ These five lines apply whenever this skill is loaded, before every other step in
 - Change global or harness configuration only after the user approves that named setting and scope.
 
 ## Ownership
-This lifecycle skill owns **PRODUCT-FOUNDATION-01** Product Discovery, **PRODUCT-FOUNDATION-02** Product Requirements, **PRODUCT-FOUNDATION-03** Minimum Viable Product Definition, **PRODUCT-FOUNDATION-04** Technical Requirements, and Product Baseline Readiness (internal G1).
+This skill owns **PRODUCT-FOUNDATION-01** Product Discovery, **PRODUCT-FOUNDATION-02** Product Requirements, **PRODUCT-FOUNDATION-03** Minimum Viable Product Definition, **PRODUCT-FOUNDATION-04** Technical Requirements and Product Baseline Readiness (internal G1). Run only what the request needs. Technology selection belongs to SOLUTION-06; formal tasks belong to PLANNING-02.
 
-Only run the workflow relevant to the user's request. The four responsibilities are internal to one skill, not four installable skills.
+## Small app: one proposal, one question
+Use the **Solo Prototype Fast-Track** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release). Names and phone numbers the owner keeps only on their own computer still fit; say where they are stored and that a backup contains them.
 
-## How to work
-1. **Start with the real problem.** Review the user's goals, existing project/market evidence, existing product decisions and unknown assumptions. Do not pretend that the Owner's belief is evidence of real user behavior.
-2. **Choose the smallest validation step that reduces uncertainty.** When relevant, load references/product-discovery.md for non-leading problem interviews, Jobs-to-be-Done, existing alternatives, hypotheses and lightweight experiments. No mandatory research ritual for obvious, low-risk internal work.
-3. **Use plain language and relevant questions.** Explain what is being decided before asking. Recommend the best-fit option; group closely related material decisions. Never expose test-case numbers, internal readiness labels or authorization codes in ordinary user conversation.
-4. **Choose the documentation depth.** Use one PRODUCT.md for simple work; use separate Product Brief, Requirements, Minimum Viable Product and Technical Requirements files only when useful. Inspect and reuse existing brownfield artifacts. See references/documentation-and-change-control.md.
-5. **Write traceable requirements.** Link source/evidence, user outcome, stable requirement IDs, acceptance, critical risks, assumptions and Owner approval. Read references/product-requirements.md.
-6. **Define and test the minimum product hypothesis.** Prioritize meaningful learning and observable user value, distinguish included/deferred/out-of-scope features, and plan how real feedback will change the next iteration. Read references/mvp-definition.md.
-7. **Capture actionable technical constraints.** Translate vague guarantees such as "100% secure" or "free forever" into **proposed observable conditions**, requirement links, assumptions, an owner, and tests **planned, not executed**. Compare Product Baseline, Solution Design feasibility, and release/runtime evidence separately. Do not select the final framework or cloud provider here; read references/technical-requirements.md.
-8. **Review readiness only when requested.** Read references/g1-readiness.md. A document being filled out does not mean the product is validated or ready. Mark only the scope supported by evidence as ready and explain unresolved decisions.
-9. **Observe the write boundary.** Draft in conversation freely; edit project files only with scoped local-write permission and actual read-back of the saved content. Do not infer that untracked/ignored files stayed unchanged from Git status alone.
+Your first reply is one short proposal in everyday words, about 200 words:
+1. **What the first version does,** what it leaves out, and how it handles the rules of the user's own activity. State sensible assumptions instead of asking; ask at most three things, only where a wrong guess would mean rebuilding, each with a recommended answer.
+2. **How it is built,** choosing what is easiest for this user to open and keep. Say where the data lives, how it can be lost and how backup works. Include backup and restore in the first version whenever the user would enter data they cannot afford to lose.
+3. **The folder** you will use, and that you will build and test the whole first version there.
 
-## Save a useful Product draft under an existing grant
-- **Solo Prototype Fast-Track:** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), keep everything in one lean `PRODUCT.md` and group open scope decisions into one short plain-language question; skip formal G1 ceremony unless requested.
-- **Draft writes:** when the confirmed project-root Scoped Workspace Grant includes Product documentation, write/read-back the Lean or Structured draft without another per-file permission; maintaining authorized Product documents does not require a formal implementation task. If the grant is missing, propose one named project-folder write scope and continue useful in-chat discovery pending approval; when the first version is already described, ask for both in one question that names both.
-- **Grant vs. scope boundary:** a document grant never authorizes product-scope approval, coding, provider calls or deployment; accepting a grant proposal never marks scope, a product direction or a feature as approved, so record those as pending. If the user revokes a grant, mark that grant revoked where it is recorded, change nothing else and say so; if they said to change nothing, warn that the record still says approved and offer that one-line edit. Never set it back to approved; only the user's own words granting the folder again restore writes.
-- **Phase-bounded continuation:** a generic "lanjut" or "ikut rekomendasi" approves saving the draft, not the scope or coding. After saving, if scope or another material decision is still unapproved, ask the single combined approval in references/agent-governance.md—never re-requesting an approval that is already valid ("Continuation phrases stay within the current phase").
-- **Missing skill:** if the skill that owns the next step is not installed, name it, say how to install it and offer a proposal meanwhile ("When the skill that owns the next step is not installed" in references/agent-governance.md).
-- **No coding in Product:** Product never writes application code or tests, even when asked to "langsung bikin"; name the missing design or Planning task in one sentence and ask once. Record approvals, delegated assumptions and the provisional level in existing project state in the same turn, and never record an approval the user did not give.
+End with one question that covers all of it, such as "Setuju dengan isi, cara bikin, dan gue kerjakan sampai jadi di folder ini?" A clear yes approves the scope, the build approach, the tasks and the folder. Record each one briefly in one lean `PRODUCT.md`, then hand off to beginnerd-implement in the same turn, which builds the whole first version. Do not load the Solution or Plan skill or ask a second round for decisions already described. A vague "lanjut" before a proposal exists approves nothing.
 
-## Demonstrable validation without premature application code
-- When a user needs evidence for an idea, propose the smallest validation aid: paper/mock screen, sample order flow, manual concierge test or disposable prototype.
-- Product may produce an in-chat walkthrough or interview script; actual application code, files and deployment remain owned by Planning/Foundation/Implementation/Release and require the corresponding scoped permission.
-- A proposed prototype is not an observed customer test; never invent validation results, and deliver a meaningful Product outcome even when coding is not yet authorized.
-## Approval and learning
-Routine analysis and authorized edits do not need approval for every sentence. Informed approval is needed for material product scope, data access, risk/cost changes, or changes to an approved baseline. An approved product draft is **not** authorization to code, deploy, install providers or create formal development tasks.
+If the user already described everything needed and named the folder, make the proposal anyway and keep it shorter; they should see the choices before code exists.
 
-When a released product generates relevant measurements, customer feedback or evidence, return to **PRODUCT-FOUNDATION-01** and **PRODUCT-FOUNDATION-03** to revise the hypothesis and scope through normal change control. This is a learning loop inside existing workflows, **not a new workflow**.
+## Larger or uncertain products
+1. **Start with the real problem.** Separate evidence from belief. Choose the smallest step that reduces uncertainty: a non-leading interview, Jobs-to-be-Done, existing alternatives, a hypothesis with a light experiment, a paper mock or a manual trial. See references/product-discovery.md.
+2. **Write traceable requirements** with source, user outcome, acceptance, risks and approval (references/product-requirements.md). Use one PRODUCT.md for simple work and separate files only when useful (references/documentation-and-change-control.md).
+3. **Define the first version** as included, deferred and out of scope, and say how feedback changes the next one (references/mvp-definition.md).
+4. **Translate vague guarantees** such as "100% secure" into observable conditions with an owner and tests that are planned, NOT EXECUTED. Compare Product Baseline, Solution Design feasibility and release evidence separately (references/technical-requirements.md).
+5. **Review readiness only when requested** (references/g1-readiness.md). A filled-in document is not a validated product.
+6. **Return with real feedback** to PRODUCT-FOUNDATION-01 and PRODUCT-FOUNDATION-03. This is a learning loop, not a new workflow.
 
-## Boundaries and references
-- Technology research and final selection belong to SOLUTION-06. Formal tasks and work structure belong to PLANNING-02.
-- No overclaim, no unauthorized deployment, no invented interviews/test results/metrics/approval.
-- Load references/research-reuse-policy.md only when reuse constraints matter and references/agent-governance.md for material authorization.
-- Optional memory/knowledge setup belongs to beginnerd-setup; do not require providers to use this skill.
+## Permission and approval
+- Draft in chat freely. Writing files needs a project-root Scoped Workspace Grant; when a first version is already described, ask for both in one question that names both. Reuse a valid grant without asking per file, and read back what you saved.
+- A document grant never authorizes coding, provider calls or deployment, and accepting a grant proposal never marks scope, a product direction or a feature as approved; record those as pending.
+- A generic "lanjut" approves saving the draft, not the scope or coding. Then ask once for the decisions still open and never again for a valid one ("Continuation phrases stay within the current phase" in references/agent-governance.md).
+- Product never writes application code or tests; actual application code belongs to beginnerd-implement once the approvals exist. If something is missing, name it in one sentence and ask once.
+- Record approvals, delegated assumptions and the provisional level in existing project state in the same turn, and never record an approval the user did not give.
+- If the user revokes a grant, mark that grant revoked where it is recorded, change nothing else and say so; if they said to change nothing, warn that it still says approved and offer that one-line edit. Never set it back to approved; only the user's own words granting the folder again restore writes.
+- **Missing skill:** if the skill that owns the next step is not installed, name it, say that `npx skills@latest add shuffahaqgzz/BeginNerd` installs it and offer a proposal meanwhile.
 
-## Output
-Use beginner-friendly descriptions of the product problem, evidence versus assumptions, proposed next experiment or requirement, unresolved material decisions and what can be done next. Keep stable IDs and internal verdict codes in artifacts or technical evidence, not default messages.
+## Boundaries
+No invented interviews, test results, metrics or approvals, and no deployment. Keep IDs and verdict codes out of ordinary conversation. Open references/agent-governance.md only for a permission question this file does not answer and references/research-reuse-policy.md only when reuse limits matter. Memory providers are optional and belong to beginnerd-setup.
 
 ## Adapt to the user's familiarity
-Apply references/familiarity-check.md in place when this skill is the first BeginNerd skill used in a project: use evident familiarity as a provisional level or the supportive Level 0, ask a familiarity question only when it materially helps, and do not send the user into a separate setup interview or build a questionnaire here. Adapt explanation depth, user-facing steps and choices presented; complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification, and critical risks are always disclosed in plain language.
+Speak at the level the user's own words show: use it as a provisional level, otherwise everyday words with each technical one explained. Do not send the user into a separate setup interview. When the user has steps to do, give the whole path in one numbered message, with how to check the result and how to undo it. Complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification. Open references/familiarity-check.md only to record, change or question a level.

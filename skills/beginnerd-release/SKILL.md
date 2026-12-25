@@ -23,6 +23,13 @@ These five lines apply whenever this skill is loaded, before every other step in
 - OPERATIONS-03: references/maintenance-lifecycle.md — maintenance, security advisories, costs and support.
 Read references/release-readiness.md only when a combined readiness review is requested.
 
+## Small static site the user publishes themselves
+When the user will upload a simple page with their own account, this section is enough; no reference is needed.
+1. Prepare a separate folder that holds only what may be public. Leave out names, phone numbers, addresses and notes unless the user approves showing them, and ask that in one question with a recommended answer.
+2. Test it locally, including a phone-sized screen, and say that this is a simulation. Keep test files in a `tmp-test` folder inside the project, never in `../` or another folder, and remove it afterwards.
+3. In that same message give the **complete** steps: account, upload, checking the link while signed out, updating it later and taking it down. Say that a copy or screenshot others saved cannot be taken back, and that free-plan terms can change.
+4. The user does the account and the upload. If they want you to publish, ask for the separate release approval below first.
+
 ## Operating approach
 1. Inspect approved scope, exact source revision, real implementation/quality evidence, deployment destination, privacy, exposure, costs, backups and rollback.
 2. Distinguish source publication, release readiness, deployment authorization, live deployment verification and operational monitoring. Passing a static test does not prove a running application.
@@ -38,7 +45,7 @@ Read references/release-readiness.md only when a combined readiness review is re
 - Prepare a practical, inactive deployment guide, example environment placeholders without secrets, smoke checklist and rollback steps within existing permissions—do not stall safe preparation because live host authorization is pending.
 - Require a separate, specific release approval naming target/provider, version, audience, data exposure, possible cost and rollback before any external resource creation, real API call, push or deploy. No live provider calls, hosted resource creation, remote push or deployment may occur before that separately scoped approval; never mistake offline preparation for verified deployment.
 ## Safety and portability
-Harness/tool/provider permission controls must enforce external actions; written instructions are not sufficient. No unapproved software upgrades, secret leaks or destructive cleanup. Optional Graphify/Hindsight do not block release workflows. See references/agent-governance.md and references/research-reuse-policy.md when necessary.
+Harness/tool/provider permission controls must enforce external actions; written instructions are not sufficient. No unapproved software upgrades, secret leaks or destructive cleanup. Optional Graphify/Hindsight do not block release workflows. Open references/agent-governance.md or references/research-reuse-policy.md only for a case this file does not settle.
 
 ## Adapt to the user's familiarity
-Apply references/familiarity-check.md in place when this skill is the first BeginNerd skill used in a project: use evident familiarity as a provisional level or the supportive Level 0, ask a familiarity question only when it materially helps, and do not send the user into a separate setup interview or build a questionnaire here. Adapt explanation depth, user-facing steps and choices presented; complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification, and critical risks are always disclosed in plain language.
+Speak at the level the user's own words show: use it as a provisional level, otherwise everyday words with each technical one explained. Do not send the user into a separate setup interview. When the user has steps to do, give the whole path in one numbered message, with how to check the result and how to undo it. Complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification. Open references/familiarity-check.md only to record, change or question a level.

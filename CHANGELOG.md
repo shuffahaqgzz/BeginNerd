@@ -3,6 +3,7 @@
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
 ## Unreleased
+- **BN-DEC-015 (Owner decision): shorter skills.** The comparison with and without the skills did not pass, so v1.0 is held. In response, a small project needs one question before code, approved work is finished before the agent reports, steps for the user come in one message, test files stay in the project folder, and the governance contract is about a third shorter. No safeguard was removed. REVAL-50 to REVAL-52 added (**NOT_EXECUTED** as formal evidence).
 - **BN-DEC-014 (Owner decision):** v1.0 scope and release evidence. Claude Code, Codex and Antigravity are the supported agents, and a comparison with and without the skills comes first and can hold the release. Documentation only; no skill behavior changed.
 
 ## 0.9.0 — pre-release (25 December 2026)

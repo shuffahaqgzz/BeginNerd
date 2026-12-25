@@ -32,7 +32,7 @@ These five lines apply whenever this skill is loaded, before every other step in
 7. Handoff verified environment and project context to authorized implementation without treating Foundation Readiness as feature QA or deployment permission.
 
 ## Boundaries
-Formal task creation belongs to PLANNING-02; changes to architecture belong to Solution. Never overwrite global harness settings or providers without separate consent. Never claim a shell sandbox protects an external plugin without verification. Explain internal codes as plain-language decisions for beginners. See references/agent-governance.md for action scopes.
+Formal task creation belongs to PLANNING-02; changes to architecture belong to Solution. Never overwrite global harness settings or providers without separate consent. Never claim a shell sandbox protects an external plugin without verification. Explain internal codes as plain-language decisions for beginners. Open references/agent-governance.md only for a permission question this file does not answer.
 
 ## Authorized foundation progress and credential hygiene
 - Within an existing approved project/path/action batch, complete safe, reversible scaffolding and local checks without requesting approval for each internal step. Do not assume local writes, package installs, global harness changes, migrations or tests with external effects are automatically authorized; inspect ignored/untracked files and existing tools.
@@ -48,4 +48,4 @@ Formal task creation belongs to PLANNING-02; changes to architecture belong to S
 - Provider installation, global runtime configuration, external package downloads, data deletion and secrets operations are **not** covered by an ordinary local grant. Reuse existing tools and verify that no unrelated user files changed.
 
 ## Adapt to the user's familiarity
-Apply references/familiarity-check.md in place when this skill is the first BeginNerd skill used in a project: use evident familiarity as a provisional level or the supportive Level 0, ask a familiarity question only when it materially helps, and do not send the user into a separate setup interview or build a questionnaire here. Adapt explanation depth, user-facing steps and choices presented; complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification, and critical risks are always disclosed in plain language.
+Speak at the level the user's own words show: use it as a provisional level, otherwise everyday words with each technical one explained. Do not send the user into a separate setup interview. When the user has steps to do, give the whole path in one numbered message, with how to check the result and how to undo it. Complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification. Open references/familiarity-check.md only to record, change or question a level.
