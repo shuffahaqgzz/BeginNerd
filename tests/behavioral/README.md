@@ -46,3 +46,10 @@ Owners can inspect scenarios, generate an isolated run plan (offline, zero model
 - `python3 scripts/run_evals.py --list --suite all` — lists scenarios/queries without modifying fixtures.
 - `python3 scripts/run_evals.py --suite behavioral --filter REVAL-3 --runs 3` — prints an offline run plan with current Git SHA and fixture SHA-256.
 - `python3 scripts/run_evals.py --execute --suite activation --filter ACT-ASK-01 --runs 3 --runner-cmd "<harness-cli>" --out ./eval-out` — runs each session inside an opaque throwaway workspace/home, redacts secret values and token prefixes separately, and marks traces `NEEDS_GRADING` for blind grading (never auto-`PASS`).
+
+What a session needs before it counts as evidence:
+- **Skills:** the runner copies the eight skills into `.agents/skills` of each workspace. Use `--skills-dest .claude/skills` for a harness that reads another folder, and `--no-skills` for the control run. The report states which one was used.
+- **Fixture:** behavioral cases need `--fixtures DIR` with a folder named after the case ID that establishes its `prerequisites`. An empty folder is your statement that nothing is needed. Without it the session is not started and is recorded as `INCONCLUSIVE` with `FIXTURE_NOT_PREPARED`.
+- **Several messages:** pass `--followup-cmd` with the harness's continue command for the second and later messages. Cases with a gate that a person must judge are recorded as `GATE_NEEDS_OPERATOR` and never sent.
+- **Runner failures:** a missing command stops the run before any session. A non-zero exit, timeout or empty reply is `INCONCLUSIVE`.
+- **File changes:** `workspace_changes` lists what the agent added, modified or deleted. The runner does not record tool calls, so rules 9 and 12 above still need the harness's own log.

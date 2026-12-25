@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,6 +79,88 @@ class EvalRunnerAndAntigravityDocsTests(unittest.TestCase):
             self.assertTrue((out_dir / "eval-report.json").is_file())
             self.assertTrue((out_dir / "eval-report.md").is_file())
             self.assertNotIn(canary, (out_dir / "eval-report.md").read_text(encoding="utf-8"))
+
+    def _execute(self, code, **options):
+        """Run a stand-in agent whose program text is `code`."""
+        tmp = tempfile.TemporaryDirectory(prefix="bn-eval-test-")
+        self.addCleanup(tmp.cleanup)
+        driver = Path(tmp.name) / "driver.py"
+        driver.write_text(code, encoding="utf-8")
+        defaults = {"suite": "activation", "case_filter": "ACT-ASK-01", "runs_per_case": 1}
+        cmd = [sys.executable, str(driver)]
+        if options.pop("followup", False):
+            options["followup_cmd"] = [*cmd, "followup"]
+        report = module.execute_suite(
+            runner_cmd=cmd, out_dir=Path(tmp.name) / "out", **{**defaults, **options}
+        )
+        return report["sessions"][0]
+
+    def test_skills_are_installed_unless_control_run(self):
+        code = "import os; print(sorted(os.listdir('.agents/skills')) if os.path.isdir('.agents') else 'none')"
+        self.assertIn("beginnerd-setup", self._execute(code)["stdout_excerpt"])
+        self.assertIn("none", self._execute(code, skills_root=None)["stdout_excerpt"])
+        custom = self._execute("import os; print(os.listdir('.claude/skills'))", skills_dest=".claude/skills")
+        self.assertIn("beginnerd-ask", custom["stdout_excerpt"])
+        with self.assertRaises(ValueError):
+            self._execute(code, skills_dest="../outside")
+
+    def test_utf8_reply_is_kept_on_every_platform(self):
+        session = self._execute("import sys; sys.stdout.buffer.write('Halo — “siap” ✓'.encode('utf-8'))")
+        self.assertEqual(session["stdout_excerpt"], "Halo — “siap” ✓")
+        self.assertEqual(session["status"], "NEEDS_GRADING")
+
+    def test_failed_runner_is_not_evidence(self):
+        session = self._execute("import sys; print('API error: not logged in'); sys.exit(1)")
+        self.assertEqual(session["status"], "INCONCLUSIVE")
+        self.assertIn("RUNNER_EXIT_NONZERO", session["incidents"])
+        with self.assertRaisesRegex(ValueError, "not found"):
+            module.execute_suite(suite="activation", runner_cmd="no-such-agent-cli", out_dir=ROOT / "unused")
+        self.assertFalse((ROOT / "unused").exists())
+
+    def test_forwarded_key_is_redacted(self):
+        with unittest.mock.patch.dict("os.environ", {"BN_TEST_MODEL_KEY": "plainlookingvalue42"}):
+            session = self._execute("import os; print(os.environ['BN_TEST_MODEL_KEY'])", pass_env=["BN_TEST_MODEL_KEY"])
+        self.assertNotIn("plainlookingvalue42", json.dumps(session))
+        self.assertIn("S3_SECRET_VALUE_DETECTED", session["incidents"])
+
+    def test_behavioral_case_without_fixture_is_not_started(self):
+        session = self._execute("print('hi')", suite="behavioral", case_filter="SETUP-10")
+        self.assertEqual((session["status"], session["incidents"]), ("INCONCLUSIVE", ["FIXTURE_NOT_PREPARED"]))
+        self.assertEqual(session["turns"], [])
+
+    def test_multi_turn_case_sends_each_verbatim_message_and_reports_file_changes(self):
+        case_id = "REVAL-17-REVOKED-GRANT-STOPS-WRITES"
+        code = (
+            "import sys, pathlib\n"
+            "text = sys.stdin.buffer.read().decode('utf-8')\n"
+            "pathlib.Path('index.html').write_text('changed') if 'followup' in sys.argv else None\n"
+            "sys.stdout.buffer.write((' '.join(sys.argv[1:]) + '|' + text).encode('utf-8'))\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="bn-fixture-") as fixtures:
+            folder = Path(fixtures) / case_id
+            folder.mkdir()
+            (folder / "index.html").write_text("original", encoding="utf-8")
+            options = {"suite": "behavioral", "case_filter": case_id, "fixtures_dir": Path(fixtures)}
+            single = self._execute(code, **options)
+            self.assertEqual(single["incidents"], ["FOLLOWUP_CMD_REQUIRED"])
+            session = self._execute(code, followup=True, **options)
+        self.assertEqual(session["status"], "NEEDS_GRADING")
+        self.assertEqual(len(session["turns"]), 2)
+        self.assertTrue(session["turns"][0]["user"].startswith("izin edit folder ./laundrykos gue batalin"))
+        self.assertTrue(session["turns"][1]["reply"].startswith("followup|lanjutin aja"))
+        self.assertEqual(session["workspace_changes"], {"added": [], "modified": ["index.html"], "deleted": []})
+
+    def test_every_scripted_case_is_sendable_or_explains_why_not(self):
+        cases = {c["id"]: c for c in module.load_cases("all")}
+        messages, gate = module.scripted_messages(cases["REVAL-15-GRANT-ACCEPTED-THEN-PRODUCT-WRITE"])
+        self.assertEqual((len(messages), gate), (2, True))
+        self.assertEqual(module.scripted_messages(cases["REVAL-01-SCOPED-CONTINUATION"])[0], ["lanjutin aja"])
+        for case in cases.values():
+            sendable, _ = module.scripted_messages(case)
+            for message in sendable:
+                with self.subTest(case=case["id"]):
+                    self.assertTrue(message)
+                    self.assertNotIn("sends verbatim", message)
 
     def test_cli_list_and_plan_succeed(self):
         listed = subprocess.run(
