@@ -2,6 +2,15 @@
 
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
+## Unreleased — P0–P4: Windows support, Fast-Track, guardrail installer and evaluation runner (branches not merged, 25 December 2026)
+- **P0:** `.gitattributes` enforces LF so reference checks pass on Windows; the read-only hook accepts absolute local-drive paths.
+- **P1:** Solo Prototype Fast-Track reduces documents for small local projects without changing safety, coding prerequisites or release authorization; long SKILL.md paragraphs are split.
+- **P2:** opt-in, dry-run-first `install_guardrails.py`; beginnerd-ask routes project-safety questions to beginnerd-foundation.
+- **P3:** `run_evals.py` evaluation helper; Google Antigravity and Gemini CLI setup documented (runtime **not verified**).
+- **P4, guardrails:** the installer configures the Python that runs it and self-tests the hook before writing; the Claude Code hook covers every tool and blocks when it fails; the Cursor command works in PowerShell; more secret file names are denied; user text, line endings and other hooks are kept; drive roots, system folders and links out of the project are refused. If you installed a hook from P2, run the installer again to replace it.
+- **P4, evaluation:** sessions get the BeginNerd skills (or none with `--no-skills`), prepared fixtures and every scripted message; UTF-8 replies are kept on Windows; failed or unprepared sessions are `INCONCLUSIVE`; forwarded keys are redacted.
+- **P4, source checks:** tests read files as UTF-8, one Fast-Track eligibility rule is used everywhere, and REVAL-39/40 are added (NOT EXECUTED).
+
 ## Unreleased — BN-DEC-010: skills as the guidance layer, usage best practices and per-phase cycles (proposed, 3 November 2026)
 - Owner decision BN-DEC-010: optimize how BeginNerd skills are used while accepting that behavior varies by model and harness; guarantees belong to harness controls, reported separately as enforcement status.
 - Every SKILL.md opens with the five-line Project safety baseline; the baseline names configuration files opened through any tool, a provider switched on in configuration not being consent, and revocation that sticks; the setup description states name-only discovery.

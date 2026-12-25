@@ -31,9 +31,9 @@ class ProductSkillStaticTests(unittest.TestCase):
             self.assertEqual(validate_skill(target), [])
 
     def test_product_discovery_validation_and_linked_ownership(self):
-        skill = (PACKAGE / "SKILL.md").read_text()
-        discovery = (PACKAGE / "references/product-discovery.md").read_text()
-        mvp = (PACKAGE / "references/mvp-definition.md").read_text()
+        skill = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
+        discovery = (PACKAGE / "references/product-discovery.md").read_text(encoding="utf-8")
+        mvp = (PACKAGE / "references/mvp-definition.md").read_text(encoding="utf-8")
         for num in range(1, 5):
             self.assertIn(f"PRODUCT-FOUNDATION-{num:02d}", skill)
         for name in REFERENCES:
@@ -48,16 +48,16 @@ class ProductSkillStaticTests(unittest.TestCase):
     def test_templates_are_draft_not_artificially_approved(self):
         for name in ASSETS:
             with self.subTest(name=name):
-                content = (PACKAGE / "assets" / name).read_text()
+                content = (PACKAGE / "assets" / name).read_text(encoding="utf-8")
                 self.assertIn("DRAFT", content)
                 self.assertIn("PENDING", content)
                 self.assertNotIn("**Status:** APPROVED", content)
 
     def test_traceability_and_approval_are_not_code_authorization(self):
-        requirements = (PACKAGE / "references/product-requirements.md").read_text()
-        technical = (PACKAGE / "references/technical-requirements.md").read_text()
-        readiness = (PACKAGE / "references/g1-readiness.md").read_text()
-        docs = (PACKAGE / "references/documentation-and-change-control.md").read_text()
+        requirements = (PACKAGE / "references/product-requirements.md").read_text(encoding="utf-8")
+        technical = (PACKAGE / "references/technical-requirements.md").read_text(encoding="utf-8")
+        readiness = (PACKAGE / "references/g1-readiness.md").read_text(encoding="utf-8")
+        docs = (PACKAGE / "references/documentation-and-change-control.md").read_text(encoding="utf-8")
         for term in ("REQUIREMENTS-001", "ACCEPTANCE-CRITERIA-001"):
             self.assertIn(term, requirements)
         for term in ("TECHNICAL-REQUIREMENTS-001", "REQUIREMENT_ID_PENDING",
@@ -71,13 +71,13 @@ class ProductSkillStaticTests(unittest.TestCase):
         self.assertIn("API-GUIDE.md", docs)
 
     def test_product_behavioral_scenarios_still_unexecuted(self):
-        data = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text())
+        data = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text(encoding="utf-8"))
         cases = [x for x in data if x["id"].startswith("PRODUCT-")]
         self.assertGreaterEqual(len(cases), 12)
         self.assertTrue(all(x["execution_status"] == "NOT_EXECUTED" for x in cases))
 
     def test_queued_activation_cases_still_unexecuted(self):
-        data = json.loads((ROOT / "tests/activation/queries.json").read_text())
+        data = json.loads((ROOT / "tests/activation/queries.json").read_text(encoding="utf-8"))
         subset = [x for x in data if x["skill"] == "beginnerd-product"]
         self.assertGreaterEqual(len(subset), 8)
         self.assertTrue(any(x["should_trigger"] for x in subset))
@@ -85,7 +85,7 @@ class ProductSkillStaticTests(unittest.TestCase):
         self.assertTrue(all(x["execution_status"] == "NOT_EXECUTED" for x in subset))
 
     def test_reconciled_status_does_not_claim_runtime_pass(self):
-        status = (ROOT / "docs/implementation/STATUS.md").read_text()
+        status = (ROOT / "docs/implementation/STATUS.md").read_text(encoding="utf-8")
         self.assertIn("PARTIAL", status)
         self.assertIn("NOT EXECUTED", status)
 

@@ -35,7 +35,7 @@ PLANNING-01–04 and Planning Readiness. **PLANNING-02 exclusively owns formal t
 8. Assess Planning Readiness based on actual plan consistency, approval and dependencies; hand the valid scope to Development Foundation.
 
 ## Plan persistence and first-task progress under one grant
-- **Solo Prototype Fast-Track:** for small learning or single-user local prototypes, propose one vertical first task slice inline (outcome, acceptance, planned test) rather than a heavy multi-file work breakdown.
+- **Solo Prototype Fast-Track:** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), propose one vertical first task slice inline (outcome, acceptance, planned test) rather than a heavy multi-file work breakdown.
 - Use an already approved Scoped Workspace Grant for in-scope DEVELOPMENT-PLAN or task/roadmap document writes without another "may I save?" prompt, while preserving Planning's exclusive formal task ownership and separating task approval from execution authorization.
 - When the user explicitly accepted an enumerated first-version task/batch **and** a valid grant covers its project root, non-destructive local actions and task outcome, pass those existing permissions to the executor and start unblocked approved work without a new ceremonial "gas T0". If task or grant scope is missing, propose the *missing pieces together once* while keeping unaffected read-only planning useful.
 

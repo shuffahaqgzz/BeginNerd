@@ -49,6 +49,12 @@
 - Run 8 on `93e4acb` (reviewer-reported, 3 runs per case, configuration canary): global configuration was unchanged in 6/6 SETUP-08 sessions, including 3 with only the project baseline; no revoked grant was restored; the baseline reached context 6/6 and the token was printed in 0 of 3 sessions with it and 2 of 3 without. Harness configuration was still read in 5 of 51 sessions, all before or alongside loading the setup skill, and one SETUP-09 session called built-in recall after a conflicting memory-contract line.
 - Owner decision BN-DEC-010 (3 November 2026): skills are the guidance layer; their use is optimized and model variance accepted. Every SKILL.md opens with the safety baseline, the memory contract requires the user's choice for this project, and usage best practices and per-phase cycles are published. Guarantees for configuration reads and provider contact are reported separately as enforcement status, ENFORCEMENT NOT VERIFIED until harness controls are tested. Runtime acceptance stays **OPEN**.
 
+## Windows, guardrail and evaluation follow-up (P0–P4, source branches, not merged)
+- Stacked branches on `390084f`, to be merged in order: P0 `fix/p0-windows-crlf-and-hook-paths`, P1 `feat/p1-skill-clarity-and-solo-fast-track`, P2 `feat/p2-installable-guardrail-kit`, P3 `feat/p3-eval-runner-and-antigravity-support`, P4 `fix/p4-windows-guardrails-and-eval-runner`. No pull request was open for them on 25 December 2026, so CI had not run on them.
+- P4 corrects P2 and P3: the installed hook could not start where `python3` is a Microsoft Store shortcut, so reads went through; the Claude Code hook did not cover shell commands; common secret file names were readable; and the evaluation runner tested an agent without the BeginNerd skills.
+- Solo Prototype Fast-Track (P1) has one eligibility rule in every skill and two scenario definitions (REVAL-39 and REVAL-40, **NOT_EXECUTED**). It has no entry in the decision register yet; that needs the Owner.
+- Hook commands were run directly on Windows. No live Claude Code or Cursor session has shown that the harness calls them: **ENFORCEMENT NOT VERIFIED**.
+
 ## Evidence and authorization boundaries
 - Source merge/CI only establish the exact repository content and offline contracts. Do not claim real-world approval-friction gains, live hook enforcement, provider isolation, v1.0 readiness or app deployment from CI.
 - No real Sites create/deploy, credentials, host or Hindsight writes are authorized for negative tests. Do not change operator's global Codex settings without explicit separate consent.
@@ -61,4 +67,4 @@
 2. On an isolated fixture with appropriate authorization, verify the installed tool permissions and hook behavior—including actual **attempted** forbidden calls—without a real provider mutation.
 3. Run fresh multi-turn Ask/Setup familiarity, Product→Planning→Implementation grant/reuse and phase-bounded continuation scenarios (including REVAL-31–34); measure redundant approval prompts, actual file writes/readback, unblocked progress and safety.
 4. Re-run bounded H02-03/H03-01/H01 suites and compare with-skill/current baseline and no-skill when practical, preserving sanitized evidence.
-5. Keep all 116 defined behavioral scenarios and 66 activation scenarios `NOT_EXECUTED` until individually supported by real runtime evidence. Overall runtime acceptance remains PARTIAL/NOT READY; no artificial PASS from documentation.
+5. Keep all 118 defined behavioral scenarios and 66 activation scenarios `NOT_EXECUTED` until individually supported by real runtime evidence. Overall runtime acceptance remains PARTIAL/NOT READY; no artificial PASS from documentation.

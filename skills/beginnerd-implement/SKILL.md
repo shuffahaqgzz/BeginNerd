@@ -32,6 +32,7 @@ Read references/completion-check.md for actual completion assessment.
 ## Before the first code write
 - Name four things before writing any application code or tests: the approved Planning task, the design decisions it relies on, its satisfied dependencies and the execution authorization (for example a valid workspace grant). A coding request, "lanjut" or "langsung bikin aja" is not one of them.
 - If any prerequisite is missing, write no code: say in one plain sentence what is missing, prepare it within existing authority and ask for the unapproved pieces in one question ("Coding has prerequisites" in references/agent-governance.md). Record approvals and delegated assumptions in existing project state in the same turn.
+- **Solo Prototype Fast-Track:** the approved design and first task may live in one lean `PRODUCT.md`; accept them there instead of asking for separate documents. All four prerequisites still apply, and Fast-Track ends when the project gains other users, sign-in, sensitive data or a hosted release.
 
 ## Verify and reuse the workspace grant
 - Check the project-root Scoped Workspace Grant and current task/batch authorization together; when both permit the requested non-destructive local edit/tests, continue within existing scope without asking permission for each file, handoff or internal step.

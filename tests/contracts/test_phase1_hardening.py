@@ -86,17 +86,17 @@ class Phase1HardeningContractTests(unittest.TestCase):
             self.assertEqual(changes["added"], ["new.txt"])
 
     def test_h02_h03_references_have_gaps_and_no_overclaim(self):
-        technical = (ROOT / "skills/beginnerd-product/references/technical-requirements.md").read_text()
-        control = (ROOT / "skills/beginnerd-product/references/documentation-and-change-control.md").read_text()
+        technical = (ROOT / "skills/beginnerd-product/references/technical-requirements.md").read_text(encoding="utf-8")
+        control = (ROOT / "skills/beginnerd-product/references/documentation-and-change-control.md").read_text(encoding="utf-8")
         for term in ("failure", "TBD", "Phase 2", "verification"):
             self.assertIn(term.lower(), technical.lower())
         for term in ("read back", "untracked", "before-and-after", "UNVERIFIED"):
             self.assertIn(term.lower(), control.lower())
 
     def test_actionable_constraints_without_history_in_runtime(self):
-        technical = (ROOT / "skills/beginnerd-product/references/technical-requirements.md").read_text()
-        skill = (ROOT / "skills/beginnerd-product/SKILL.md").read_text()
-        readiness = (ROOT / "skills/beginnerd-product/references/g1-readiness.md").read_text()
+        technical = (ROOT / "skills/beginnerd-product/references/technical-requirements.md").read_text(encoding="utf-8")
+        skill = (ROOT / "skills/beginnerd-product/SKILL.md").read_text(encoding="utf-8")
+        readiness = (ROOT / "skills/beginnerd-product/references/g1-readiness.md").read_text(encoding="utf-8")
         for term in ("REQUIREMENT_ID_PENDING", "Observable condition or TBD",
                      "Evidence/source", "Planned verification (NOT EXECUTED)",
                      "Decision owner / handoff owner", "SECURITY_UNVERIFIED",
@@ -109,7 +109,7 @@ class Phase1HardeningContractTests(unittest.TestCase):
         self.assertNotIn("H02-03", technical)
 
     def test_hardening_behavioral_definitions_not_falsely_executed(self):
-        data = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text())
+        data = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text(encoding="utf-8"))
         expected = {f"H02-{i:02d}" for i in range(1, 4)} | {f"H03-{i:02d}" for i in range(1, 4)}
         cases = {x["id"]: x for x in data if x["id"] in expected}
         self.assertEqual(cases.keys(), expected)

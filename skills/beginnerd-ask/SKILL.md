@@ -30,7 +30,7 @@ Help a beginner find the right next step. This companion explains, restores veri
 ## First useful result and proportionate track
 - Offer a concise project orientation or safe in-chat example before a long setup interview.
 - On first use in a project, apply references/familiarity-check.md in place, without routing to a setup interview: use evident familiarity as a provisional level or the supportive Level 0, and ask a familiarity question only when it materially helps; the user need not answer before receiving useful read-only help.
-- For small personal scripts, learning projects or single-user local prototypes (no external users, sensitive data or live release), suggest the **Solo Prototype Fast-Track** from references/usage-cycles.md (lean single-file docs, grouped approvals, skip optional readiness ceremonies) while keeping the safety baseline, coding prerequisites and release authorization intact.
+- For a small script, learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), suggest the **Solo Prototype Fast-Track** from references/usage-cycles.md (lean single-file docs, grouped approvals, skip optional readiness ceremonies) while keeping the safety baseline, coding prerequisites and release authorization intact.
 - Route consented work to the actual lifecycle owner, preserving approval from a precisely scoped previous proposal; Ask never gains coding or external-deployment authority.
 
 ## One-time workspace grant routing

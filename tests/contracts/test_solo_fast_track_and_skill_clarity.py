@@ -55,6 +55,21 @@ class SoloFastTrackAndSkillClarityTests(unittest.TestCase):
             with self.subTest(skill=name):
                 self.assertIn("solo prototype fast-track", plain(read(f"skills/{name}/SKILL.md")))
 
+    def test_fast_track_uses_one_eligibility_rule_everywhere(self):
+        rule = "one user, local only, no sign-in, no sensitive or payment data and no hosted release"
+        for path in (
+            "docs/workflows/PHASE-USAGE-CYCLES.md",
+            "docs/setup/USAGE-BEST-PRACTICES.md",
+            "skills/beginnerd-ask/SKILL.md",
+            "skills/beginnerd-product/SKILL.md",
+            "skills/beginnerd-solution/SKILL.md",
+            "skills/beginnerd-plan/SKILL.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn(rule, plain(read(path)))
+        implement = plain(read("skills/beginnerd-implement/SKILL.md"))
+        self.assertIn("all four prerequisites still apply", implement)
+
     def test_skill_markdown_avoids_dense_wall_of_text_blocks(self):
         """Keep every single prose/bullet block in SKILL.md scannable (<= 115 words)."""
         max_words_per_block = 115

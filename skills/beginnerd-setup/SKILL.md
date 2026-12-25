@@ -40,7 +40,7 @@ Make BeginNerd usable in the current agent and project without reinstalling tool
 5. Recommend the smallest compatible change and group related low-risk settings into one understandable approval. Require explicit separate authorization before persistent memory writes, external installation, provider configuration or credentials.
 6. Apply only approved settings in approved scope; do not duplicate installs, overwrite user changes or modify unrelated global harness configuration.
 7. If a provider is selected, read references/provider-verification.md and run consented, disposable project-scope checks (Graphify retrieval/isolation or Hindsight retain → acknowledgment → recall/readback). Absence of an unselected provider is **NOT_ENABLED, not a failure**.
-8. Report what changed, what works, what remains unavailable and how to continue. Summarize only the relevant part of references/usage-cycles.md (including Solo Prototype Fast-Track for small local learning projects). Route repository scaffolding, runtime setup and quality tooling to beginnerd-foundation.
+8. Report what changed, what works, what remains unavailable and how to continue. Summarize only the relevant part of references/usage-cycles.md (including Solo Prototype Fast-Track when the project meets its conditions). Route repository scaffolding, runtime setup and quality tooling to beginnerd-foundation.
 
 ## Offer the project safety baseline once
 - When a project folder exists, include in the first consent request an offer to add the five-line **Project safety baseline** from references/agent-governance.md to the project's agent instructions (AGENTS.md or the harness equivalent), appended to existing content.

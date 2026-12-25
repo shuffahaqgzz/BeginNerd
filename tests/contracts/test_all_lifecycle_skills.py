@@ -21,14 +21,14 @@ class AllLifecycleSourceTests(unittest.TestCase):
     def test_all_32_workflow_ids_are_owned_by_skill_sources(self):
         rows = re.findall(
             r"^\|\s*((?:PRODUCT-FOUNDATION|SOLUTION|PLANNING|FOUNDATION|IMPLEMENTATION|RELEASE|OPERATIONS)-\d{2})\s*\|.*?\|\s*(beginnerd-[a-z-]+)\s*\|",
-            REGISTRY.read_text(), re.M
+            REGISTRY.read_text(encoding="utf-8"), re.M
         )
         self.assertEqual(len(rows), 32)
         for workflow, owner in rows:
             with self.subTest(workflow=workflow):
                 prefix = workflow.rsplit("-", 1)[0]
                 self.assertEqual(OWNERS[prefix], owner)
-                self.assertIn(workflow, (ROOT / "skills" / owner / "SKILL.md").read_text())
+                self.assertIn(workflow, (ROOT / "skills" / owner / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_governance_survives_without_providers(self):
         references = {
@@ -41,16 +41,16 @@ class AllLifecycleSourceTests(unittest.TestCase):
         }
         for name, terms in references.items():
             with self.subTest(skill=name):
-                text = (ROOT / "skills" / name / "SKILL.md").read_text().lower()
+                text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8").lower()
                 for term in terms:
                     self.assertIn(term.lower(), text)
-        setup = (ROOT / "skills/beginnerd-setup/SKILL.md").read_text().lower()
+        setup = (ROOT / "skills/beginnerd-setup/SKILL.md").read_text(encoding="utf-8").lower()
         self.assertIn("optional", setup)
         self.assertIn("opt-in", setup)
 
     def test_activation_and_behavior_are_not_premarked_pass(self):
-        activation = json.loads((ROOT / "tests/activation/queries.json").read_text())
-        behavior = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text())
+        activation = json.loads((ROOT / "tests/activation/queries.json").read_text(encoding="utf-8"))
+        behavior = json.loads((ROOT / "tests/behavioral/scenarios.json").read_text(encoding="utf-8"))
         assert_names = {"beginnerd-ask", "beginnerd-setup", "beginnerd-product",
                         "beginnerd-solution", "beginnerd-plan", "beginnerd-foundation",
                         "beginnerd-implement", "beginnerd-release"}
@@ -64,7 +64,7 @@ class AllLifecycleSourceTests(unittest.TestCase):
             self.assertTrue(any(not c["should_trigger"] for c in subset))
 
     def test_status_discloses_unverified_real_use(self):
-        content = (ROOT / "docs/implementation/STATUS.md").read_text()
+        content = (ROOT / "docs/implementation/STATUS.md").read_text(encoding="utf-8")
         for term in ("PARTIAL", "NOT EXECUTED", "srv-test01", "A2"):
             self.assertIn(term, content)
 
