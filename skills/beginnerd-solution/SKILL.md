@@ -36,15 +36,15 @@ One modular skill covers SOLUTION-01–08 and Solution Design Readiness (interna
 7. Handoff only the approved unblocked scope to Planning. A design document does not prove code, security certification or deployment readiness.
 
 ## Useful design progress with bounded decisions
-- **Solo Prototype Fast-Track:** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), keep design decisions brief inside `PRODUCT.md` or one short lean blueprint and skip formal G2 ceremony unless requested.
-- **Missing skill:** if the skill that owns the next step is not installed, name it, say how to install it and offer a proposal meanwhile ("When the skill that owns the next step is not installed" in references/agent-governance.md).
+- **Solo Prototype Fast-Track:** for a small learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), the build approach is part of the one proposal in beginnerd-product. Add only what the user asks about, briefly in `PRODUCT.md`, and skip formal G2 ceremony.
+- **Missing skill:** if the skill that owns the next step is not installed, name it, say that `npx skills@latest add shuffahaqgzz/BeginNerd` installs it and offer a proposal meanwhile.
 - Ask for the build approach and the first task batch in one question when Planning can already describe that task.
 - For low-risk, reversible design choices, recommend one justified default plus a concise alternative and deliver the applicable blueprint without repeated questions.
 - If the user confirms an already described material recommendation, record the bounded decision once; an unspecified "continue" does not approve unknown technology, security, hosting, costs or architecture changes. Research host compatibility when it influences solution design, while keeping final external activation in Release.
 ## Boundaries
 No formal task decomposition (PLANNING-02 owns it), provider installation, code execution or deployment. Source instructions are native English, but user-facing terms must be easy to understand and internal codes hidden unless requested. Optional Graphify/Hindsight integrations are configured only by beginnerd-setup and are never prerequisites for design.
 
-See references/document-control.md, references/agent-governance.md and references/research-reuse-policy.md only when relevant.
+This file is enough for a small design. Open references/document-control.md, references/agent-governance.md and references/research-reuse-policy.md only for a case it does not settle.
 
 ## Adapt to the user's familiarity
-Apply references/familiarity-check.md in place when this skill is the first BeginNerd skill used in a project: use evident familiarity as a provisional level or the supportive Level 0, ask a familiarity question only when it materially helps, and do not send the user into a separate setup interview or build a questionnaire here. Adapt explanation depth, user-facing steps and choices presented; complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification, and critical risks are always disclosed in plain language.
+Speak at the level the user's own words show: use it as a provisional level, otherwise everyday words with each technical one explained. Do not send the user into a separate setup interview. When the user has steps to do, give the whole path in one numbered message, with how to check the result and how to undo it. Complete already authorized internal work without extra prompts. A level never changes permissions, safety checks, ownership or verification. Open references/familiarity-check.md only to record, change or question a level.

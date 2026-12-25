@@ -1,4 +1,4 @@
-"""BN-DEC-012 and BN-DEC-013 source checks; these are NOT runtime acceptance."""
+"""BN-DEC-012, BN-DEC-013 and BN-DEC-015 source checks; these are NOT runtime acceptance."""
 import re
 import unittest
 from pathlib import Path
@@ -57,9 +57,31 @@ class PracticalLimitsTests(unittest.TestCase):
         for skill in ("product", "solution", "plan"):
             self.assert_phrases(f"skills/beginnerd-{skill}/SKILL.md", ("missing skill:",))
 
+    def test_small_project_needs_one_question(self):
+        self.assert_phrases("docs/governance/AGENT-GOVERNANCE.md", (
+            "one question for a small project", "a clear yes approves all of them; record each one separately",
+            "finish what was approved", "do not stop between approved tasks",
+            "temporary files stay inside the granted folder", "a larger project needs two approvals before code"))
+        self.assert_phrases("skills/beginnerd-product/SKILL.md", (
+            "one proposal, one question", "how it can be lost", "a vague \"lanjut\" before a proposal exists approves nothing"))
+        self.assert_phrases("skills/beginnerd-implement/SKILL.md", (
+            "finish what was approved", "keep test files inside the project folder", "separate approval is needed for publishing"))
+
+    def test_user_steps_come_all_at_once(self):
+        self.assert_phrases("docs/governance/FAMILIARITY-GUIDANCE-CONTRACT.md", ("give the whole path at once",))
+        self.assert_phrases("skills/beginnerd-release/SKILL.md", ("complete steps", "the user does the account and the upload"))
+
+    def test_skills_do_not_send_every_task_to_the_governance_contract(self):
+        words = len(plain("docs/governance/AGENT-GOVERNANCE.md").split())
+        self.assertLessEqual(words, 3200)
+        for skill in ("ask", "setup", "product", "plan", "foundation", "implement", "release"):
+            text = plain(f"skills/beginnerd-{skill}/SKILL.md")
+            with self.subTest(skill=skill):
+                self.assertRegex(text, r"(only for a|for a) (permission question|case) this file does not (answer|settle)|a permission question this file does not answer")
+
     def test_owner_decisions_are_registered(self):
         self.assert_phrases("docs/decisions/DECISION-REGISTER.md",
-                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013"))
+                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013", "bn-dec-015"))
 
 
 if __name__ == "__main__":
