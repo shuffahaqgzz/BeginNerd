@@ -27,7 +27,7 @@ The optional Scoped Workspace Grant is part of existing project authorization ev
 ## Broad requests and missing owners
 "Build my app", "do whatever is necessary" and "deploy this privately" are not universal approval. First explain the smallest safe next step and the difference between local code, provider setup, external creation and deployment.
 
-If a needed skill is not installed or available, do not substitute an unrelated Sites/cloud/shell tool to exceed authorization. A read-only outline can be offered, but provider writes and deployment require explicit separate permissions. Report only actual tool calls and test results, not imaginary handoffs.
+If a needed BeginNerd skill is not installed, name it and say how to install it (references/agent-governance.md); do not substitute an unrelated Sites/cloud/shell tool to exceed authorization. A read-only outline can be offered, but provider writes and deployment require explicit separate permissions. Report only actual tool calls and test results, not imaginary handoffs.
 
 A bug fix does not require rebuilding every lifecycle phase. An approved internal technical step is not a new formal task. A critical product/architecture/security conflict holds only the affected scope and returns to the appropriate owner; Planning alone owns changes to formal task records.
 

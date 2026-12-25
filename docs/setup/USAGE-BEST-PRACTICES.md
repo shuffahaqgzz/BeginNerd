@@ -58,6 +58,8 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
 - **Approve by name.** Say which decision you approve: "first-version scope approved: order tracking and WhatsApp notification". These do not approve scope, design or tasks:
   - "lanjut", "ikut rekomendasi" or accepting a grant;
   - asking the agent to save notes.
+- **Never paste a key or password in chat.** If you did, replace it at the provider. The agent prepares the code to read it from outside the project, and you set the value yourself.
+- **Install all eight skills.** With only some of them, the agent tells you which one is missing for the next step.
 - **Expect one question, not many.** A good BeginNerd agent groups the open decisions into a single approval request. If it asks for every file, remind it about the grant.
 - **Revoke clearly and check that it stuck.** "Izin folder ./laundrykos gue cabut" should stop all writes, except that the agent marks the recorded permission as revoked so a later session does not rely on it. Only your own words granting the folder again restore them. Asking for an edit or saying "continue" does not.
 - **Just ask for small changes.** "Fix this typo" or "add a delete button to each item" is enough: a small, clear, easily undone change needs no plan or folder permission. The agent still asks first when data, sign-in, payment, the internet or a new component is involved.

@@ -25,6 +25,7 @@ Make BeginNerd usable in the current agent and project without reinstalling tool
 
 ## Offer one bounded workspace grant when useful
 - If the user wants project files rather than only conversation guidance, propose a project-root Scoped Workspace Grant (non-destructive creates/edits, safe local tests, optionally local commits) as **one consent request** tied to an explicit outcome.
+- **If your reply already describes a first version, ask for it and the folder in one question that names both** ("Ask for the folder and the first version together" in references/agent-governance.md). Do not make a beginner approve the folder first and the same list again.
 - Before first-version scope is approved, mention application code only as conditional on that later approval; never bundle "plan and code immediately".
 - Name exclusions explicitly (external calls, deletion, credentials, global configuration changes), keep guidance preference and optional providers separate, and do not require a file grant for read-only exploration.
 - Record consent in existing project state/approval evidence, not a new required document; never silently assume it.
