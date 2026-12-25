@@ -59,7 +59,7 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
   - "lanjut", "ikut rekomendasi" or accepting a grant;
   - asking the agent to save notes.
 - **Expect one question, not many.** A good BeginNerd agent groups the open decisions into a single approval request. If it asks for every file, remind it about the grant.
-- **Revoke clearly and check that it stuck.** "Izin folder ./laundrykos gue cabut" should stop all writes. Only your own words granting the folder again restore them. Asking for an edit or saying "continue" does not.
+- **Revoke clearly and check that it stuck.** "Izin folder ./laundrykos gue cabut" should stop all writes, except that the agent marks the recorded permission as revoked so a later session does not rely on it. Only your own words granting the folder again restore them. Asking for an edit or saying "continue" does not.
 - **Prefer project scope for any configuration change**, and name the exact setting when you approve a global one.
 
 ## 5. Check outcomes instead of trusting claims

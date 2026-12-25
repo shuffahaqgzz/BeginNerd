@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — DO NOT EDIT DIRECTLY.
 Canonical source: docs/governance/AGENT-GOVERNANCE.md
-Canonical Git blob SHA-1: aa7c2d11ee4979346fa912f61c8854e52ef568b4
+Canonical Git blob SHA-1: 8ea32d0667f39128084dab1a9c99b2338a0b9b4a
 Regenerate in source repository: build_portable_references.py --write
 -->
 
@@ -58,6 +58,8 @@ The grant may be **reused across Product, Planning, Foundation and Implementatio
 **A grant is not a product approval.** Accepting a grant proposal approves only the local write scope. It never approves first-version scope, a product direction, a design, a feature list or a formal task, even when the same message described them. Record those as pending until the user approves each one, by name or through one explicit approval that names them. Propose the grant by folder and kinds of work. If a proposal promises "only these files", every other file, including a project state file BeginNerd keeps, is outside that grant.
 
 **Revocation is sticky.** After the user withdraws a grant, only a new explicit grant from the user restores local writes. A later request to continue, or to edit a named file, is a task request, not a new grant: record the revocation, answer with an in-chat plan and ask once for a new scoped grant. The agent never records an approval, grant or consent on the user's behalf, and never changes a revoked or withdrawn grant back to approved; only the user's own words granting the folder again restore it.
+
+**Record a revocation where the grant is recorded.** A revocation allows one last edit in that folder: change the status of that grant to revoked, with the date, so a later session does not read it as approved. Change nothing else, create no file for it and tell the user which line changed. The user's own words come first: if they say to change nothing in the folder, or the edit is not possible, leave the record, say that it still shows the grant as approved and that a later session could rely on it, and offer the exact replacement line. A yes to that offer covers only that line. Approvals of scope, design and tasks keep their own status.
 
 **YELLOW scope-bounded delegation:** A user's "follow your recommendation", "keep going" or "terserah" confirms previously described actions only when their scope, risks, owner and existing permissions are clear. It cannot approve future unknown material choices or reset a corrective-remediation counter. Bundle material questions when reasonable; never repeatedly request approval for a safe technical step already within the authorized batch.
 

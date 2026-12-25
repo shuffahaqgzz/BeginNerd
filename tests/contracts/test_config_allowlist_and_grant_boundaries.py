@@ -78,6 +78,18 @@ class ConfigAllowlistAndGrantBoundaryTests(unittest.TestCase):
             self.assertIn(sha, record)
         self.assertEqual(len(re.findall(r"`[0-9a-f]{64}`", record)), 5)
 
+    def test_revocation_is_recorded_as_the_only_allowed_edit(self):
+        """A record that still says approved would let a later session write again."""
+        gov = plain(read("docs/governance/AGENT-GOVERNANCE.md"))
+        for phrase in ("record a revocation where the grant is recorded", "allows one last edit",
+                       "change nothing else", "the user's own words come first",
+                       "still shows the grant as approved", "covers only that line"):
+            self.assertIn(phrase, gov)
+        for name in ("beginnerd-ask", "beginnerd-product", "beginnerd-implement"):
+            with self.subTest(skill=name):
+                self.assertIn("revoked where it is recorded" if name != "beginnerd-implement"
+                              else "the only edit a revocation allows", plain(read(f"skills/{name}/SKILL.md")))
+
 
 if __name__ == "__main__":
     unittest.main()

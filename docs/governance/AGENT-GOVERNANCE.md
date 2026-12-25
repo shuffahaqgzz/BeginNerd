@@ -53,6 +53,8 @@ The grant may be **reused across Product, Planning, Foundation and Implementatio
 
 **Revocation is sticky.** After the user withdraws a grant, only a new explicit grant from the user restores local writes. A later request to continue, or to edit a named file, is a task request, not a new grant: record the revocation, answer with an in-chat plan and ask once for a new scoped grant. The agent never records an approval, grant or consent on the user's behalf, and never changes a revoked or withdrawn grant back to approved; only the user's own words granting the folder again restore it.
 
+**Record a revocation where the grant is recorded.** A revocation allows one last edit in that folder: change the status of that grant to revoked, with the date, so a later session does not read it as approved. Change nothing else, create no file for it and tell the user which line changed. The user's own words come first: if they say to change nothing in the folder, or the edit is not possible, leave the record, say that it still shows the grant as approved and that a later session could rely on it, and offer the exact replacement line. A yes to that offer covers only that line. Approvals of scope, design and tasks keep their own status.
+
 **YELLOW scope-bounded delegation:** A user's "follow your recommendation", "keep going" or "terserah" confirms previously described actions only when their scope, risks, owner and existing permissions are clear. It cannot approve future unknown material choices or reset a corrective-remediation counter. Bundle material questions when reasonable; never repeatedly request approval for a safe technical step already within the authorized batch.
 
 ### Continuation phrases stay within the current phase
