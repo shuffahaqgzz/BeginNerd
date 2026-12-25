@@ -30,7 +30,7 @@ Read references/release-readiness.md only when a combined readiness review is re
 4. Execute only authorized actions, record provider evidence and verify live version, data integrity, access controls and relevant smoke paths. Stop or perform only approved rollback if results fail.
 5. For monitoring, combine system health with relevant **product outcome measurements** and user feedback when the Owner has approved collection. Never invent metrics, users or a success threshold.
 6. When measurements reveal an unmet user need, route learning to existing **PRODUCT-FOUNDATION-01** discovery and **PRODUCT-FOUNDATION-03** minimum viable product review; do not invent a new phase or auto-expand product scope.
-7. During incidents or maintenance, investigate applicability and impact before changes; return formal engineering work to PLANNING-02 and material architecture to Solution. Follow separately approved two-attempt recovery limits when verification has declared failure.
+7. During incidents or maintenance, investigate applicability and impact before changes; return formal engineering work to PLANNING-02 and material architecture to Solution. Follow the separately approved two-attempt recovery limit, and its single reviewed attempt for a proven new cause, when verification has declared failure.
 8. State what actually worked, what remains uncertain and who owns the next decision. Never claim an incident resolved, memory saved or monitoring active without real evidence.
 
 ## Recommend and prepare, then activate only with RED authorization

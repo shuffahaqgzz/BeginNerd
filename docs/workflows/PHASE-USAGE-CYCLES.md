@@ -190,6 +190,7 @@ Product ──► Solution ──► Plan ──► Foundation ──► Impleme
   - Group open material decisions into **one plain-language approval per phase**; skip formal readiness reviews unless requested.
   - **What Fast-Track never skips:** the five-line Project safety baseline, name-only discovery, explicit scope/design/task approval, all four coding prerequisites before the first code write, sticky grant revocation, real test evidence and separate release authorization.
   - Leave Fast-Track as soon as one of those conditions stops being true or another person takes over work: tell the user which condition changed and continue on the full Standard / Production track.
+- **Small direct request:** one clear, easily undone change to an existing project goes straight to Implement; the request approves that change only. Data, sign-in, payment, network access, new dependencies and features outside a recorded scope still need approval first.
 - **Small fix in an approved task:** go straight to Implement; no new Product or Plan cycle.
 - **Existing project (brownfield):** start with Ask; it reads what exists and routes to the phase that fits.
 - **Unsure whether something is material:** the agent should say so and ask once, not guess.

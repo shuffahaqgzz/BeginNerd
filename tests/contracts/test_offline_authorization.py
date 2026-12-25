@@ -96,6 +96,20 @@ class OfflinePolicyChecks(unittest.TestCase):
         p["recovery"]["per_attempt_approval_ref"] = ""
         self.assertIn("RECOVERY_ATTEMPT_APPROVAL_REQUIRED", task_eval(p))
 
+    def test_reviewed_attempt_needs_evidence_new_approval_and_happens_once(self):
+        def findings(attempts=2, approval="A3", **cause):
+            p = good_task()
+            p["recovery"] = {"stable_issue_id": "ISSUE-A", "baseline_sha": "abc123",
+                             "attempts": [{"approval_ref": f"A{i + 1}", "result": "FAILED"} for i in range(attempts)],
+                             "new_attempt": True, "per_attempt_approval_ref": approval, "reviewed_cause": cause}
+            return task_eval(p)
+        proof = {"evidence_ref": "EV-1", "why_previous_attempts_failed": "neither changed the divisor"}
+        self.assertEqual(findings(**proof), [])
+        self.assertIn("RECOVERY_MAX_TWO_ATTEMPTS", findings(evidence_ref="EV-1"))
+        self.assertIn("RECOVERY_APPROVAL_MUST_BE_NEW_PER_ATTEMPT", findings(approval="A2", **proof))
+        self.assertIn("RECOVERY_ATTEMPT_APPROVAL_REQUIRED", findings(approval="", **proof))
+        self.assertIn("RECOVERY_MAX_TWO_ATTEMPTS", findings(attempts=3, approval="A4", **proof))
+
     def test_third_recovery_attempt_hard_stop(self):
         p = good_task()
         p["recovery"] = {"stable_issue_id": "DEF-001", "baseline_sha": "abc123",
