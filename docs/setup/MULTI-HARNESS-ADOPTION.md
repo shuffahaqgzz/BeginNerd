@@ -38,6 +38,8 @@ The CLI's default is **project-scoped** installation; `-g` changes scope to glob
 | **Cursor** | `cursor` | `.agents/skills/<name>/SKILL.md` via Skills CLI; `.cursor/skills/` native | Agent Skills documented | Not yet verified here |
 | **OpenCode** | `opencode` | `.agents/skills/<name>/SKILL.md` via Skills CLI; `.opencode/skills/` native | Agent Skills documented | Not yet verified here |
 | **Hermes Agent** | `hermes-agent` | `.hermes/skills/<name>/SKILL.md` via Skills CLI; `~/.hermes/skills/` native | Agent Skills + Hermes Skills Hub documented | Not yet verified here |
+| **Google Antigravity** | Manual / workspace copy | `.agents/skills/<name>/SKILL.md` (workspace) or plugin bundle | Agent Skills documented (`.agents/skills/`) | Not yet verified here |
+| **Gemini CLI** | Manual / Skills CLI when supported | `.gemini/skills/<name>/SKILL.md` or `.agents/skills/<name>/SKILL.md` | Agent Skills documented | Not yet verified here |
 | **Other supporting harnesses** | See [supported agent IDs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) | Follow that harness's loader rules | Conditional on Agent Skills support | Not automatically verified |
 
 **Path caveat:** Native harnesses can scan multiple equivalent directories. The project paths above reflect the Skills CLI and official docs, not a requirement to create all variants. Choose **one canonical install per harness**, then confirm which copy wins precedence. A Codex/Claude plugin/other skill distributor can expose a duplicate name; do not blindly install twice.
@@ -61,6 +63,17 @@ This is a **separate alternative** to `npx skills ... -a hermes-agent`; do not c
 Hermes can also load skills from project `.hermes/skills/` or `.agents/skills/`. To activate project-local skills the first time, Hermes requires you to **review and trust that repository** (for example `hermes skills trust` inside the project). Do not trust arbitrary repositories automatically. Project/local/external precedence and security scan/quarantine also apply.
 
 If you share a skill path between harnesses, Hermes's external-directory feature can see the same source tree; it may be **writable** by Hermes tools unless filesystem permissions or provider controls prevent that. Avoid giving uncontrolled write access to shared skill packages.
+
+## Google Antigravity and Gemini CLI — project-scoped setup
+
+Both **Google Antigravity** and **Gemini CLI** load standard Agent Skills folders containing `SKILL.md` plus `references/` and `assets/`:
+
+1. Copy the desired `skills/beginnerd-*` folders into your project's `.agents/skills/` (Google Antigravity workspace discovery) or `.gemini/skills/` (Gemini CLI project scope). Use **one** install root per project to avoid duplicate skill names.
+2. Optionally preview and apply the always-on project safety baseline rule via the dry-run-first guardrail helper:
+   ```bash
+   python3 scripts/guardrails/install_guardrails.py --target /absolute/approved/project --harness antigravity
+   ```
+3. Treat Antigravity workspace rules (`.agents/rules/`) as **guidance**, not deterministic tool enforcement (`ENFORCEMENT NOT VERIFIED` until host permission controls are tested). Runtime acceptance on Antigravity and Gemini CLI is **Not yet verified here**.
 
 ## Other Agent Skills harnesses / manual install
 

@@ -14,6 +14,7 @@ Choose a workflow by the **user's actual goal**, not a rigid phase lock. Consult
 | Research technology or security and user interface design | beginnerd-solution | SOLUTION-06–08 |
 | Set roadmaps, **formal tasks**, tests and document control | beginnerd-plan | PLANNING-01–04 |
 | Prepare repository, tools, runtime and agent context | beginnerd-foundation | FOUNDATION-01–05 |
+| Check if an existing project folder has exposed secrets, credentials or safety risks | beginnerd-foundation | FOUNDATION-01 / Credential hygiene |
 | Execute an **approved** task, quality checks or safe integration | beginnerd-implement | IMPLEMENTATION-01–05 |
 | Release, monitor, handle incidents and maintain services | beginnerd-release | RELEASE-01–03 and OPERATIONS-01–03 |
 

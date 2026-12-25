@@ -63,10 +63,35 @@ class ReadOnlyHookTests(unittest.TestCase):
             ".ssh/id_rsa", "../outside.md", str(self.outside),
             ".", "docs", "docs/missing.md", "docs\\README.md",
             "docs/../../outside.md", "docs/README.md*", "\u0000.env",
+            "\\\\server\\share\\README.md", "\\\\?\\C:\\Windows\\win.ini",
+            "\\\\.\\C:\\Windows\\win.ini", "C:docs\\README.md",
+            "docs/README.md:hidden", str(self.root / "docs/README.md") + ":hidden",
         ]:
             with self.subTest(path=filename):
                 self.assertEqual(self.decide("Read", {"file_path": filename}), "deny")
         self.assertEqual(self.decide("Grep", {"path": ".env", "pattern": "synthetic"}), "deny")
+
+    def test_common_secret_file_names_are_denied_even_when_they_exist(self):
+        for name in (
+            "prod.env", ".env~", "app.env.local", ".git-credentials", "credentials.json",
+            "aws-credentials.csv", "secrets.yml", "db-secret.yaml", "service-account.json",
+            "client_secret_123.json", "id_ecdsa", "id_ed25519.pub", "release.jks",
+            "terraform.tfvars", "terraform.tfstate", ".htpasswd", "vault.kdbx",
+        ):
+            (self.root / name).write_text("synthetic fixture\n", encoding="utf-8")
+            with self.subTest(name=name):
+                self.assertEqual(self.decide("Read", {"file_path": name}), "deny")
+        # Windows silently drops trailing dots and spaces when it opens a file.
+        for alias in ("keys/private.pem.", "keys/private.pem ", "secrets.yml."):
+            with self.subTest(alias=alias):
+                self.assertEqual(self.decide("Read", {"file_path": alias}), "deny")
+
+    def test_ordinary_files_about_secrets_stay_readable(self):
+        for name in ("secret-storage.md", "test_secret_storage.py", "environment.md",
+                     "package.json", "design-tokens.json", "keyboard.md"):
+            (self.root / name).write_text("ordinary\n", encoding="utf-8")
+            with self.subTest(name=name):
+                self.assertEqual(self.decide("Read", {"file_path": name}), "allow")
 
     def test_symlink_to_outside_or_sensitive_file_is_denied(self):
         try:
@@ -130,7 +155,7 @@ class ReadOnlyHookTests(unittest.TestCase):
         self.assertNotEqual(missing.returncode, 0)
 
     def test_docs_disclose_true_boundaries(self):
-        docs = (ROOT / "docs/security/HARNESS-ACTION-GATES.md").read_text()
+        docs = (ROOT / "docs/security/HARNESS-ACTION-GATES.md").read_text(encoding="utf-8")
         for term in ("fail-closed", "not a harmless tool-denial", "UNVERIFIED",
                      "not technical enforcement", "--root", "Grep", "Glob", "symlink"):
             self.assertIn(term.lower(), docs.lower())

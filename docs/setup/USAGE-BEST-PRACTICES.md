@@ -52,6 +52,7 @@ If a rule must **never** be broken, put it in the first layer. Skills cannot dec
 
 ## 4. Working with the agent day to day
 
+- **Match ceremony to project risk (Solo Prototype Fast-Track vs. Production):** for a small learning project or prototype with one user, local only, no sign-in, no sensitive or payment data and no hosted release, tell the agent to use **Solo Prototype Fast-Track** (one lean `PRODUCT.md`, grouped plain-language approvals, skip optional readiness ceremonies). Fast-Track reduces paperwork only—it never skips the five-line safety baseline, the four coding prerequisites, sticky revocation or separate release authorization. Switch to full Structured artifacts as soon as one of those conditions stops being true.
 - **Name the skill when routing matters.** "Use beginnerd-product" or "pakai beginnerd-plan" removes the guesswork, since routing by description is not always reliable.
 - **Do one phase at a time.** Follow the cycle for that phase; you do not need all six phases for a small change.
 - **Approve by name.** Say which decision you approve: "first-version scope approved: order tracking and WhatsApp notification". These do not approve scope, design or tasks:

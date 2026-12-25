@@ -8,15 +8,30 @@ Use filesystem sandbox/ACL and provider-side permissions as the real boundary.
 """
 import argparse
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
 READ_ONLY_TOOLS = frozenset({"Read", "Grep"})
 SENSITIVE_PARTS = frozenset({
-    ".git", ".ssh", ".aws", ".kube", ".npmrc", ".pypirc", ".netrc",
-    ".env", ".envrc", "id_rsa", "id_ed25519", "credentials", "secrets",
+    ".git", ".ssh", ".aws", ".azure", ".docker", ".gnupg", ".kube",
+    ".npmrc", ".pypirc", ".netrc", "_netrc", ".git-credentials", ".htpasswd",
+    ".pgpass", ".my.cnf", ".vault-token", ".terraformrc", "kubeconfig",
+    "credentials", "secrets",
 })
-SENSITIVE_SUFFIXES = (".pem", ".key", ".p12", ".pfx")
+# Prefixes also cover editor backups and variants such as ".env~" or "id_ecdsa.pub".
+SENSITIVE_PREFIXES = (".env", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519")
+SENSITIVE_SUFFIXES = (
+    ".env", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore", ".kdbx", ".ppk",
+    ".tfvars", ".tfvars.json", ".tfstate", ".tfstate.backup",
+)
+# Data files named after what they hold ("db-secrets.yml", "service-account.json").
+# Prose and source files such as "secret-storage.md" stay readable.
+SENSITIVE_DATA_NAME = re.compile(
+    r"(?:^|[._-])(?:credentials?|secrets?|service[._-]?account|client[._-]secret)(?:[._-].*)?"
+    r"\.(?:json|ya?ml|toml|ini|cfg|conf|properties|xml|txt|csv|enc|bak|old)$"
+)
 GLOB_META = frozenset("*?[]{}")
 
 
@@ -34,37 +49,80 @@ def _safe_root(raw):
 
 
 def _sensitive_part(part):
-    name = part.lower()
+    # Windows opens "key.pem." and "key.pem " as "key.pem"; "~" marks editor backups.
+    name = part.lower().rstrip(". ~")
     return (
         name in SENSITIVE_PARTS
-        or name.startswith(".env.")
-        or name.startswith("id_rsa.")
-        or name.startswith("id_ed25519.")
+        or name.startswith(SENSITIVE_PREFIXES)
         or name.endswith(SENSITIVE_SUFFIXES)
+        or ".env." in name
+        or SENSITIVE_DATA_NAME.search(name) is not None
     )
 
 
+def _is_windows_local_drive_abs(raw):
+    """Return True only for strict local-drive absolute paths like C:\\dir\\file."""
+    return (
+        os.name == "nt"
+        and len(raw) >= 3
+        and raw[0].isascii()
+        and raw[0].isalpha()
+        and raw[1] == ":"
+        and raw[2] in ("\\", "/")
+    )
+
+
+def _lexical_relative_to_root(candidate, root):
+    """Return candidate's un-resolved lexical path under root, handling Windows 8.3/case prefixes."""
+    try:
+        return candidate.relative_to(root)
+    except ValueError:
+        if os.name != "nt" or not candidate.is_absolute():
+            return None
+        # Match an existing ancestor prefix that resolves to root (e.g. 8.3 short names or drive case)
+        # without resolving segments inside root, so in-root symlink checks remain intact.
+        for parent in candidate.parents:
+            try:
+                if parent.resolve(strict=True) == root:
+                    return candidate.relative_to(parent)
+            except (OSError, RuntimeError):
+                continue
+        return None
+
+
 def _allowed_regular_file(raw, root):
-    # Unknown path encodings, wildcards and parent traversal are denied.
+    # Unknown path encodings, wildcards, UNC/device paths, NTFS ADS and parent traversal are denied.
     if not isinstance(raw, str) or not raw or len(raw) > 4096:
         return False
-    if any(char in raw for char in "\x00\r\n\\") or any(char in raw for char in GLOB_META):
+    if any(char in raw for char in "\x00\r\n") or any(char in raw for char in GLOB_META):
+        return False
+    if "\\" in raw:
+        # On POSIX backslashes are never separators; on Windows allow single backslashes
+        # only within a strict local-drive absolute path (denying UNC, device & relative backslashes).
+        if not _is_windows_local_drive_abs(raw) or "\\\\" in raw:
+            return False
+    # Reject drive-relative paths (e.g. "C:docs/README.md") and NTFS Alternate Data Streams (":").
+    colon_check = raw[2:] if _is_windows_local_drive_abs(raw) else raw
+    if ":" in colon_check:
         return False
     request = Path(raw)
     if ".." in request.parts or any(_sensitive_part(part) for part in request.parts):
         return False
     candidate = request if request.is_absolute() else root / request
     try:
-        lexical = candidate.relative_to(root)
-        if not lexical.parts or any(_sensitive_part(part) for part in lexical.parts):
+        lexical = _lexical_relative_to_root(candidate, root)
+        if lexical is None or not lexical.parts or any(_sensitive_part(part) for part in lexical.parts):
             return False
         segment = root
         for part in lexical.parts:
             segment = segment / part
             if segment.is_symlink():
                 return False
-        resolved = candidate.resolve(strict=True)
-        return resolved.is_relative_to(root) and resolved.is_file()
+        resolved = (root / lexical).resolve(strict=True)
+        if not resolved.is_relative_to(root) or not resolved.is_file():
+            return False
+        # Re-check the real name: a Windows 8.3 alias such as "ENV~1" hides ".env".
+        return not any(_sensitive_part(part) for part in resolved.relative_to(root).parts)
     except (OSError, ValueError, RuntimeError):
         return False
 
@@ -129,7 +187,8 @@ def main():
     parser.add_argument("--root", required=True, help="Absolute approved project directory")
     args = parser.parse_args()
     try:
-        payload = json.loads(sys.stdin.read(1024 * 1024))
+        # Harnesses send UTF-8; the Windows console default would garble non-ASCII paths.
+        payload = json.loads(sys.stdin.buffer.read(1024 * 1024).decode("utf-8-sig"))
     except (ValueError, OSError):
         payload = {}
     code, stdout, stderr = run(args.harness, payload, args.root)

@@ -1,0 +1,9 @@
+# Enforce LF line endings across all platforms so canonical sources,
+# portable skill references, and SHA-1 provenance checks stay consistent.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf

@@ -32,6 +32,28 @@ For Cursor, use `--harness cursor` with the matching validated hook integration.
 
 **None of these integrations are activated by installing BeginNerd.** Any installed profile, permission scope, and rollback need explicit Owner approval.
 
+## Opt-in project guardrail installer (`scripts/guardrails/install_guardrails.py`)
+
+When an Owner explicitly wants to bootstrap project-scoped guardrails in a single repository—without touching global home settings—use the dry-run-first helper:
+
+Run it from a clone of this repository: the Skills CLI installs only the skill folders, not `scripts/`. On Windows, type `python` or `py` instead of `python3`; the `python3` found there is often a Microsoft Store shortcut that runs nothing.
+
+```bash
+# Preview planned changes (writes nothing by default)
+python3 scripts/guardrails/install_guardrails.py --target /absolute/approved/project --harness claude
+
+# Apply only after reviewing the dry-run output and obtaining project-root consent
+python3 scripts/guardrails/install_guardrails.py --target /absolute/approved/project --harness claude --apply
+```
+
+- **Dry-run by default:** inspects the target and outputs JSON showing planned files without writing anything until `--apply` is passed.
+- **Strict read-only profile:** the Claude Code and Cursor hooks deny every tool except reading one named, non-sensitive file, including shell, edits, folder search, MCP and subagents. Use them for review sessions and remove the hook entry before building. The agent cannot remove it for you, because edits are denied.
+- **Fails closed:** the hook uses the absolute path of the Python that ran the installer and is self-tested before anything is written. Claude Code entries set `onFailure: "block"`, which needs Claude Code v2.1.295 or later; older versions let a call proceed when a hook cannot start. Cursor entries set `failClosed`. Re-run the installer after moving this clone, the project or Python.
+- **Project-scoped only:** refuses drive roots, the user home and its parents, system directories, shared folders such as `AppData` or `/tmp`, global harness directories (`~/.claude`, `~/.cursor`, `~/.gemini`, `~/.codex`, `~/.ssh` and similar) and links that lead outside the project.
+- **Supported targets:** appends the canonical five-line Project safety baseline idempotently to `<target>/AGENTS.md` and optionally merges a project-scoped hook or workspace rule for `--harness claude` (`.claude/settings.local.json`), `--harness cursor` (`.cursor/hooks.json`), or `--harness antigravity` (`.agents/rules/beginnerd-safety-baseline.md`).
+- **Keeps user content:** existing instruction files are only appended to, with their line endings unchanged, and other hooks in the same configuration are kept. Earlier BeginNerd hook entries are replaced.
+- **Status disclosure:** running this installer always reports **ENFORCEMENT NOT VERIFIED** until an isolated canary test verifies every read and mutation route below.
+
 ## Protecting harness credential files — every read route
 
 Runtime evaluation (issue #2, runs 5–7) showed agents reading harness configuration during setup checks despite skill instructions. They used file reads, `cat`, `grep`, `sed`, small scripts and the harness's own `config` commands, often with masking they wrote themselves. Skill text did not stop this. Moving the model key into an environment variable did stop it from appearing in tool results.

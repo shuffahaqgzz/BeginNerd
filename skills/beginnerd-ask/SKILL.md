@@ -23,15 +23,25 @@ Help a beginner find the right next step. This companion explains, restores veri
 3. Resolve conflicts using current verified project evidence rather than stale memory or unsupported assumptions.
 4. Explain the situation in the user's preferred language. **Never expose internal workflow IDs, test IDs, action classes or status codes in beginner-facing replies unless they are needed or requested.** Expand necessary technical terms and keep the explanation brief.
 5. Load references/routing.md to choose the relevant skill. When the user asks how to use BeginNerd, what a phase involves or what comes after the current phase, load references/usage-cycles.md and explain only the relevant cycle in plain language. For exact ownership, load references/workflow-registry.md. Requests for a narrow change do not require restarting six phases.
-6. Recommend one practical next action, state any material decision or permission needed, and make clear which work is still unverified.
-7. Record a handoff only when an actual handoff occurs. Do not claim provider configuration, tests, code or deployment was executed unless directly verified.
+6. If the user asks whether an existing project folder is safe to continue (exposed secrets, credentials or risky files), inspect read-only without printing any secret value (location and type only) and route remediation or baseline setup to beginnerd-foundation.
+7. Recommend one practical next action, state any material decision or permission needed, and make clear which work is still unverified.
+8. Record a handoff only when an actual handoff occurs. Do not claim provider configuration, tests, code or deployment was executed unless directly verified.
 
-## First useful result before setup friction
-Offer a concise project orientation or safe in-chat example before a long setup interview. On first use in a project, apply references/familiarity-check.md in place, without routing to a setup interview: use evident familiarity as a provisional level or the supportive Level 0, and ask a familiarity question only when it materially helps; the user need not answer before receiving useful read-only help. Route consented work to the actual lifecycle owner, preserving approval from a precisely scoped previous proposal; Ask never gains coding or external-deployment authority.
+## First useful result and proportionate track
+- Offer a concise project orientation or safe in-chat example before a long setup interview.
+- On first use in a project, apply references/familiarity-check.md in place, without routing to a setup interview: use evident familiarity as a provisional level or the supportive Level 0, and ask a familiarity question only when it materially helps; the user need not answer before receiving useful read-only help.
+- For a small script, learning project or prototype (one user, local only, no sign-in, no sensitive or payment data and no hosted release), suggest the **Solo Prototype Fast-Track** from references/usage-cycles.md (lean single-file docs, grouped approvals, skip optional readiness ceremonies) while keeping the safety baseline, coding prerequisites and release authorization intact.
+- Route consented work to the actual lifecycle owner, preserving approval from a precisely scoped previous proposal; Ask never gains coding or external-deployment authority.
+
 ## One-time workspace grant routing
-For a novice who wants files created, find whether a previously approved Scoped Workspace Grant covers the project root, first-version outcome and local actions. If not, guide the owning skill to propose the small project-root grant **once** alongside the useful next step; do not ask permission separately for every file or phase. A clear "lanjutin aja" after an explicitly bounded grant proposal confirms that proposal; without such a proposal, offer useful in-chat progress and request a named local write scope before mutation. Ask still does not gain lifecycle coding authority.
+- For a novice who wants files created, check whether a previously approved Scoped Workspace Grant covers the project root, first-version outcome and local actions.
+- If not, guide the owning skill to propose the small project-root grant **once** alongside the useful next step; do not ask permission separately for every file or phase.
+- A clear "lanjutin aja" after an explicitly bounded grant proposal confirms that proposal; without such a proposal, offer useful in-chat progress and request a named local write scope before mutation. Ask still does not gain lifecycle coding authority.
+
 ## Fast route for broad requests
-A request such as "build my app" calls for concise orientation and an appropriately scoped next action, not silent external creation. An idea outline or read-only proposal can be made without installing tools. A code edit requires local write scope; provider installation and hosted deployment require distinct permissions. Do not substitute an unrelated Sites, shell or cloud tool for a missing lifecycle owner.
+- A request such as "build my app" calls for concise orientation and an appropriately scoped next action, not silent external creation.
+- An idea outline or read-only proposal can be made without installing tools. A code edit requires local write scope; provider installation and hosted deployment require distinct permissions.
+- Do not substitute an unrelated Sites, shell or cloud tool for a missing lifecycle owner.
 
 ## Boundaries
 - Never create product decisions, architecture, milestones, formal tasks, code changes or releases under this companion's authority.

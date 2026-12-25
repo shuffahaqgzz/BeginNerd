@@ -4,7 +4,7 @@
 
 *Guided Building for people who want to create software with an AI coding agent—and understand what they're building.*
 
-**Your agent. Your project. Your decisions.** BeginNerd uses the open [Agent Skills](https://agentskills.io) format. Bring it to **Claude Code, Codex, Cursor, OpenCode, Hermes Agent**, or any harness that can load compatible skill folders.
+**Your agent. Your project. Your decisions.** BeginNerd uses the open [Agent Skills](https://agentskills.io) format. Bring it to **Claude Code, Codex, Cursor, OpenCode, Hermes Agent, Google Antigravity, Gemini CLI**, or any harness that can load compatible skill folders.
 
 [Get started](#get-started) · [Meet the skills](#meet-the-skills) · [Why BeginNerd](#why-beginnerd) · [Compatibility](docs/setup/MULTI-HARNESS-ADOPTION.md)
 
@@ -47,6 +47,8 @@ Want to specify a harness directly? Pick **one** option:
 | Cursor | `-a cursor` |
 | OpenCode | `-a opencode` |
 | Hermes Agent | `-a hermes-agent` |
+| Google Antigravity | Project `.agents/skills/` (copy `skills/beginnerd-*` or package as plugin) |
+| Gemini CLI | Project `.gemini/skills/` or `.agents/skills/` (Agent Skills folder) |
 
 For example:
 
