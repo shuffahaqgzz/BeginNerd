@@ -60,6 +60,7 @@ class SoloFastTrackAndSkillClarityTests(unittest.TestCase):
         for path in (
             "docs/workflows/PHASE-USAGE-CYCLES.md",
             "docs/setup/USAGE-BEST-PRACTICES.md",
+            "docs/decisions/BN-DEC-011-SOLO-PROTOTYPE-FAST-TRACK.md",
             "skills/beginnerd-ask/SKILL.md",
             "skills/beginnerd-product/SKILL.md",
             "skills/beginnerd-solution/SKILL.md",
@@ -67,6 +68,7 @@ class SoloFastTrackAndSkillClarityTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertIn(rule, plain(read(path)))
+        self.assertIn("BN-DEC-011", read("docs/decisions/DECISION-REGISTER.md"))
         implement = plain(read("skills/beginnerd-implement/SKILL.md"))
         self.assertIn("all four prerequisites still apply", implement)
 
