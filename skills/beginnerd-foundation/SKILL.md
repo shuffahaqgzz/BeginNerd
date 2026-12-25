@@ -1,6 +1,6 @@
 ---
 name: beginnerd-foundation
-description: Use this skill to inspect and prepare an approved project's repository, development runtime, quality tooling, coding-agent harness and project context, to check an existing project folder for exposed secrets, credentials or other risks before work continues, and to verify Foundation Readiness without modifying unrelated global settings.
+description: Use this skill when the user asks whether a project folder is safe or ready to continue ("is there anything dangerous in here?"), to check an existing project folder for exposed secrets, passwords, keys or other risks before work continues, or to prepare an approved project's repository, development runtime, quality tooling, coding-agent harness and project context. Verifies Foundation Readiness without modifying unrelated global settings.
 ---
 
 # BeginNerd Foundation — Development Foundation

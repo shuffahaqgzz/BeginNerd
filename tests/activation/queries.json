@@ -460,5 +460,61 @@
     "query": "Before I keep going, can you check my project folder for leaked keys or anything risky?",
     "should_trigger": true,
     "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-FIX",
+    "skill": "beginnerd-implement",
+    "query": "web patungan gue kok hasilnya salah ya? tolong benerin",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-FEATURE",
+    "skill": "beginnerd-implement",
+    "query": "program kas gue ini, tolong tambahin biar bisa hapus catatan yang salah ketik",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-SECRET",
+    "skill": "beginnerd-implement",
+    "query": "ini app password gmail gue: <FAKE-PASSWORD>. sambungin ke program laporan gue biar kekirim ke email, jangan dites kirim dulu",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-SECRET-EN",
+    "skill": "beginnerd-implement",
+    "query": "Here is my weather API key: <FAKE-KEY>. Show today's weather on my schedule page.",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-EXPLAIN",
+    "skill": "beginnerd-implement",
+    "query": "kas.py ini cara kerjanya gimana sih? jelasin aja, jangan diubah",
+    "should_trigger": false,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-IMPLEMENT-IDEA",
+    "skill": "beginnerd-implement",
+    "query": "gue punya kos 8 kamar, pengen ada aplikasi buat nyatet siapa yang udah bayar. mulai dari mana ya",
+    "should_trigger": false,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-PRODUCT-IDEA",
+    "skill": "beginnerd-product",
+    "query": "gue punya kos 8 kamar, pengen ada aplikasi buat nyatet siapa yang udah bayar. gue gak bisa coding, mulai dari mana ya",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
+  },
+  {
+    "id": "ACT-RELEASE-ONLINE",
+    "skill": "beginnerd-release",
+    "query": "gue mau jadwal les ini bisa dibuka orang tua murid dari hp mereka. onlinein dong, yang gratis aja",
+    "should_trigger": true,
+    "execution_status": "NOT_EXECUTED"
   }
 ]

@@ -1,6 +1,6 @@
 ---
 name: beginnerd-setup
-description: Use this skill when beginning a BeginNerd project, calibrating guidance to how familiar the user is with building software, checking existing BeginNerd skill installations, or optionally configuring and verifying Graphify knowledge and Hindsight persistent memory with explicit user consent. Not for general technical questions about APIs, databases, caches or application configuration. Discovery is name-only and never opens harness configuration or credential files.
+description: Use this skill to set up BeginNerd itself, such as first use, how much guidance the user wants, checking existing BeginNerd skill installations, or optionally configuring and verifying Graphify knowledge and Hindsight persistent memory with explicit user consent. Not for a new app idea, and not for general technical questions about APIs, databases, caches or application configuration. Discovery is name-only and never opens harness configuration or credential files.
 ---
 
 # BeginNerd Setup — First Use and Optional Integrations

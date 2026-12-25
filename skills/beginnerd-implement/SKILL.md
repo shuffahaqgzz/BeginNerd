@@ -1,6 +1,6 @@
 ---
 name: beginnerd-implement
-description: Use this skill to carry out previously approved application tasks, coordinate agents, perform risk-based quality assurance, integrate authorized changes, track delivery and handle bounded recovery. Do not create formal tasks or deploy without separate permission.
+description: Read this skill first whenever the user asks you to change their program, script or web page, however small, for example "fix this", "the result is wrong", "add a delete button" or "connect it to my email". Also read it before touching any file when the user pastes a password, token or API key, and before building what was approved. It says what a small request already permits, how to protect existing data and secrets, how to test, and how to recover from a failed fix. Not for only explaining code, not for a new app idea without an approved proposal, and not for publishing.
 ---
 
 # BeginNerd Implement — Implementation and Quality Assurance
