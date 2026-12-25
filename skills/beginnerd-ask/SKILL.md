@@ -37,6 +37,7 @@ Help a beginner find the right next step. This companion explains, restores veri
 - For a novice who wants files created, check whether a previously approved Scoped Workspace Grant covers the project root, first-version outcome and local actions.
 - If not, guide the owning skill to propose the small project-root grant **once** alongside the useful next step; do not ask permission separately for every file or phase.
 - A clear "lanjutin aja" after an explicitly bounded grant proposal confirms that proposal; without such a proposal, offer useful in-chat progress and request a named local write scope before mutation. Ask still does not gain lifecycle coding authority.
+- If the user withdraws a grant, stop writing in that folder. The one edit still allowed is marking that grant revoked where it is recorded; tell the user which line changed. If they said to change nothing, warn that the record still says approved and offer that one-line edit.
 
 ## Fast route for broad requests
 - A request such as "build my app" calls for concise orientation and an appropriately scoped next action, not silent external creation.

@@ -2,6 +2,11 @@
 
 All notable source changes are recorded with Git history and Pull Requests. This file avoids suggesting an unshipped runtime release.
 
+## Unreleased — revoked grants are recorded (proposed, 25 December 2026)
+- When the user revokes a workspace grant, the agent marks that one grant as revoked where it is recorded and tells the user which line changed. Everything else stays untouched.
+- If the user also says to change nothing, the agent leaves the file, warns that it still shows the grant as approved and offers the exact one-line edit. A draft that let the skill override the user's words was dropped: agents in three trial sessions followed the user instead, which is the right order.
+- REVAL-17, REVAL-28 and REVAL-38 aligned and REVAL-41 added (**NOT_EXECUTED** as formal evidence).
+
 ## Unreleased — P0–P4: Windows support, Fast-Track, guardrail installer and evaluation runner (source merged via PR #25, 25 December 2026)
 - **P0:** `.gitattributes` enforces LF so reference checks pass on Windows; the read-only hook accepts absolute local-drive paths.
 - **P1 (Owner decision BN-DEC-011):** Solo Prototype Fast-Track reduces documents for small local projects without changing safety, coding prerequisites or release authorization; long SKILL.md paragraphs are split.

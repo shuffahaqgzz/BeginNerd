@@ -156,7 +156,7 @@ Product ──► Solution ──► Plan ──► Foundation ──► Impleme
 5. After a **declared** verification failure, each corrective attempt needs your separate approval, at most two per issue; then stop for review.
 6. Report outcome, evidence, changed files, risks and the next decision in plain language.
 
-**You approve:** the execution authorization (usually the grant plus an approved task), each corrective attempt after a declared failure, and any Git integration beyond what was approved. A revoked grant stays revoked until you grant the folder again; asking to edit a named file or to "continue" is not a new grant.
+**You approve:** the execution authorization (usually the grant plus an approved task), each corrective attempt after a declared failure, and any Git integration beyond what was approved. A revoked grant stays revoked until you grant the folder again; asking to edit a named file or to "continue" is not a new grant. When you revoke it, the agent marks that one permission line as revoked and changes nothing else; if you also say to change nothing, it only points the line out.
 
 **Leaves behind:** code and tests in the granted folder, actual test output and an evidence-based completion check.
 

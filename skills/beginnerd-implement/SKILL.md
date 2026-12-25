@@ -39,6 +39,7 @@ Read references/completion-check.md for actual completion assessment.
 - A single prior proposal can identify the local grant and the approved first task, provided each was explicitly described and consented to; do not infer the task from generic delegation.
 - Stop only the affected operation on out-of-root, destructive, remote, sensitive, new feature, declared-failure recovery or stale/revoked permission boundaries.
 - **Sticky revocation:** after a revocation, only a new explicit grant from the user restores writes; a request to edit a named file is not one, and neither is a request to continue. Never change a revoked grant back to approved, and never record an approval on the user's behalf. Preserve tool-side controls and post-write evidence.
+- **Record the revocation:** the only edit a revocation allows is changing the recorded status of that grant to revoked, with the date; tell the user which line changed. If the user says to change nothing there, leave it, warn that the record still says approved and offer the exact replacement line.
 
 ## Continue approved work, not an invented feature
 - Within an already approved task and valid local-write batch, a clear "continue" means complete safe internal edits, debugging and tests through the original acceptance—no repeated prompt for every helper or test.
