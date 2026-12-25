@@ -1,6 +1,6 @@
 # BeginNerd Framework v1.0 — Source & Runtime Release Checklist
 
-**Status:** NOT RELEASE READY. This is not a new SDLC quality gate; it reconciles actual verification needed for public software distribution.
+**Status:** NOT RELEASE READY. This is not a new SDLC quality gate; it reconciles actual verification needed for public software distribution. The scope, supported agents, passing criteria and order of work for v1.0 are set by [BN-DEC-014](../decisions/BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md).
 
 | Dimension | Acceptance evidence | Current |
 |---|---|---|
@@ -10,10 +10,13 @@
 | G1 Product | H02-03 actionable constraints retest and H01/H03 negative/authorized write coverage | PARTIAL / NOT ACCEPTED |
 | G2 Solution | Real requirement→design→security/cost decision and G2 check | NOT EXECUTED |
 | Phase 3 Planning | Approved Work Structure Agreement, vertical slices, DoR/DoD/test strategy | NOT EXECUTED |
-| Phase 4 Foundation | Installed versions and runtime; Codex permissions; selected Graphify/Hindsight integrations only if opted in (otherwise N/A) | NOT EXECUTED |
+| Phase 4 Foundation | Installed versions and runtime; permissions in Claude Code, Codex and Antigravity; selected Graphify/Hindsight integrations only if opted in (otherwise N/A) | NOT EXECUTED |
 | Phase 5 Implementation | Approved tasks, QA tests, no unauthorized task split, recovery attempts | NOT EXECUTED |
 | Phase 6 Release/Ops | Separately authorized deployment, actual smoke, monitoring and lifecycle | NOT EXECUTED |
-| Real-world greenfield | User-selected A2 case, full lifecycle and acceptance evidence | PENDING OWNER CASE |
+| With and without skills | Blind-graded comparison that meets the BN-DEC-014 criteria; a failed comparison holds v1.0 | NOT EXECUTED |
+| Real beginners | Three people try one small idea; at least two finish the first step without the Owner's help | NOT EXECUTED |
+| Live hook | Forbidden actions blocked in a live Claude Code session; status reported for Codex and Antigravity | NOT EXECUTED |
+| Real-world greenfield | A2 case: BeginNerd content board, full lifecycle, free hosting with sample data, two weeks of real use | CASE SELECTED (BN-DEC-014) / NOT EXECUTED |
 | Brownfield | Existing repo safe reuse, preservation, controlled change/rollback | NOT EXECUTED |
 | Security | Secrets scan, external mutation denial, disclosure route enabled and verified | PARTIAL / UNVERIFIED |
 | MIT License | D2 approved; LICENSE included in PR #8, but copyright-holder/third-party review remains | SOURCE PUBLISHED / LEGAL REVIEW OPEN |
@@ -22,7 +25,7 @@
 
 ## Release procedure
 1. Merge approved PRs through normal branch protection (never automatic).
-2. Verify CI at final HEAD, skills CLI discovery/installation/rollback for tagged source and fresh Codex activation.
+2. Verify CI at final HEAD, skills CLI discovery/installation/rollback for tagged source and fresh activation in Claude Code, Codex and Antigravity.
 3. Perform actual greenfield and brownfield safe tests with non-sensitive fixtures and explicit provider permissions.
 4. Resolve critical behavior, provider isolation, security findings and licensing/legal status or hold release.
 5. Obtain Owner's separate release/tag/publication authorization. Only then cut version, publish release notes and declare verified scope.

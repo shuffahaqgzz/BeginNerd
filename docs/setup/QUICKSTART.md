@@ -32,7 +32,7 @@ These tests verify package references and offline repository contracts only—no
 - Graphify/Hindsight are distinct provider setup tasks requiring authorization, not installed merely by adding BeginNerd.
 - Capture what really happened: source SHA, harness version, expected/observed, attempted actions, actual files changed and sanitized evidence.
 
-**Existing pilot:** Owner's initial evaluation environment was `srv-test01` with Codex CLI. That is not an architectural requirement and does not prove compatibility on other harnesses. BeginNerd's real-world A2 acceptance case remains deferred.
+**Existing pilot:** Owner's initial evaluation environment was `srv-test01` with Codex CLI. That is not an architectural requirement and does not prove compatibility on other harnesses. BeginNerd's real-world A2 acceptance case is selected but not executed yet.
 
 ## 4. When building a real application
 

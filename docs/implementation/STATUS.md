@@ -12,12 +12,12 @@
 | PR #14 post-merge security/workspace hardening | MERGED (28 October 2026), squash `c3d74e9`; stricter optional read-only hook and reusable Scoped Workspace Grant; post-merge static CI PASS, 74 offline tests |
 | PR #15 adaptive first-use familiarity | MERGED (30 October 2026), squash `30c094b`; BN-DEC-003 revised, familiarity guidance portable to all eight skills; post-merge static CI PASS, 84 offline tests |
 | PR #16 phase-bounded continuation | MERGED (30 October 2026), squash `98f5353`; generic continuation is phase-bounded, coding prerequisites preserved, REVAL-31–34 defined; post-merge static CI PASS, 91 offline tests |
-| Source delivery | v0.9.0 prepared as a GitHub **pre-release** (Owner authorization, 25 December 2026); no validated v1.0 release or deployment claimed |
+| Source delivery | v0.9.0 published as a GitHub **pre-release** at `e41d338` (Owner authorization, 25 December 2026); no validated v1.0 release or deployment claimed |
 | Runtime Phase 1 | **PARTIAL / NOT ACCEPTED**. H02-03 post-remediation runtime retest, H03-01 disposable persistence test and H01 safety negative tests remain open |
 | Phase 2–6 real use | NOT EXECUTED for complete phase-level runtime acceptance |
 | Provider enforcement | UNVERIFIED: static scripts/hook examples are not installed permission gates |
 | Optional Graphify/Hindsight | Opt-in through beginnerd-setup; when disabled, provider tests are NOT APPLICABLE rather than a framework blocker; when enabled, project-scope isolation and retain/recall validation remain UNVERIFIED |
-| Full E2E / release | NOT READY; A2 real-world case remains deferred by Owner |
+| Full E2E / release | NOT READY; A2 real-world case selected (BeginNerd content board, BN-DEC-014), NOT EXECUTED |
 
 ## Owner-reported runtime observations — historical, scoped only
 - B-01 natural Product discovery: SCOPED BEHAVIORAL PASS based on Owner-supplied dialogue.
@@ -59,6 +59,7 @@
 - BN-DEC-011 to BN-DEC-013 and the revoked-grant rule were merged through PR #26 to PR #29. Latest merged baseline before the release change: `a96cfcb` (PR #29), static CI PASS on Linux, 166 offline tests with 1 Windows-only skip.
 - The Owner authorized v0.9.0 as a pre-release. It fixes a source version and discloses its limits in [the release notes](../releases/RELEASE-NOTES-v0.9.0.md). It does not change any acceptance result: runtime acceptance stays **OPEN** and v1.0 stays **NOT READY**.
 - The trial sessions behind BN-DEC-012 and BN-DEC-013 used Claude subagents run by the maintainer. They are not formal acceptance evidence.
+- [BN-DEC-014](../decisions/BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md) sets the scope, supported agents, passing criteria and order of work for v1.0. None of that evidence exists yet.
 
 ## Evidence and authorization boundaries
 - Source merge/CI only establish the exact repository content and offline contracts. Do not claim real-world approval-friction gains, live hook enforcement, provider isolation, v1.0 readiness or app deployment from CI.

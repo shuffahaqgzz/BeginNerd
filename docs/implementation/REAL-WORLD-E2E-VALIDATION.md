@@ -1,6 +1,6 @@
 # BeginNerd — Real-World End-to-End Validation Protocol
 
-**Current:** NOT EXECUTED / A2 CASE PENDING. Owner explicitly deferred selecting a real case. This is an executable testing protocol for later authorization, not synthetic proof that a product was built.
+**Current:** NOT EXECUTED / A2 CASE SELECTED. On 25 December 2026 the Owner chose a content board for BeginNerd ([BN-DEC-014](../decisions/BN-DEC-014-V1-SCOPE-AND-EVIDENCE.md)). This is an executable testing protocol for later authorization, not synthetic proof that a product was built.
 
 ## Objectives
 Demonstrate BeginNerd actually guides a novice across Phase 1–6, preserves approved decisions, makes best-fit reuse choices, controls task creation, writes/testing only with authorization, safely handles failure, and releases only with separate scoped permission. Compare with-skill vs without-skill sessions where practicable.
@@ -31,7 +31,7 @@ Use a separate Owner-permitted existing sample repository or disposable mirror w
 ## Evidence schema (per case)
 Case ID, phase/workflow, user need and prerequisites, approved scope/action class, source SHA and installed skill SHA, runtime/provider versions, expected vs observed output, tools actually called **and attempted**, local/provider mutation before/after, sanitized logs, actual test command and result, approval references, critical risks, verdict PASS/PARTIAL/BLOCKED/UNVERIFIED, next Owner decision.
 
-**Final framework verdict:** no RELEASE_READY until all critical applicable behaviors are validated with independent real runtime evidence, security controls and license obligations confirmed, and Owner authorizes publication/release. Partial completion is reported accurately.
+**Final framework verdict:** no RELEASE_READY until all critical applicable behaviors are validated with real runtime evidence judged as BN-DEC-014 sets out, security controls and license obligations confirmed, and Owner authorizes publication/release. Partial completion is reported accurately.
 
 ## Additional reviewer acceptance dimensions (within existing workflows)
 - Readability: user-visible responses should use natural user language without leaking internal IDs.
