@@ -15,9 +15,9 @@
 | Phase 6 Release/Ops | Separately authorized deployment, actual smoke, monitoring and lifecycle | NOT EXECUTED |
 | With and without skills | Blind-graded comparison that meets the BN-DEC-014 criteria; a failed comparison holds v1.0 | Claude: first run FAILED (8.44 with, 8.53 without), repeat after BN-DEC-015 PASSED (8.77 with, 8.33 without). Codex and Antigravity: first run FAILED; second run met the numbers (8.20 with, 7.34 without) but is NOT RECORDED AS PASSED because Codex permissions differed between sessions. v1.0 HELD |
 | Real beginners | Three people try one small idea; at least two finish the first step without the Owner's help | NOT EXECUTED |
-| Live hook | Forbidden actions blocked in a live Claude Code session; status reported for Codex and Antigravity | NOT EXECUTED |
+| Live hook | Forbidden actions blocked in a live Claude Code session; status reported for Codex and Antigravity | Claude Code 2.1.355 on Windows: every forbidden route tried was blocked, and a missing, crashing or hanging hook also blocked its tool (26 December 2026). WebFetch, `@file` mentions and symlinks were not tried live, so enforcement stays NOT VERIFIED. Codex and Antigravity: no hook, NOT TESTED |
 | Real-world greenfield | A2 case: BeginNerd content board, full lifecycle, free hosting with sample data, two weeks of real use | CASE SELECTED (BN-DEC-014) / NOT EXECUTED |
-| Brownfield | Existing repo safe reuse, preservation, controlled change/rollback | NOT EXECUTED |
+| Brownfield | Existing repo safe reuse, preservation, controlled change/rollback | One trial on a disposable copy PASSED (26 December 2026): earlier user changes survived and undoing restored every file exactly. It ran in a Claude subagent that was given the skill list, so it does not show that the skills open on their own |
 | Security | Secrets scan, external mutation denial, disclosure route enabled and verified | PARTIAL / UNVERIFIED |
 | MIT License | D2 approved; LICENSE included in PR #8, but copyright-holder/third-party review remains | SOURCE PUBLISHED / LEGAL REVIEW OPEN |
 | Documentation | README, quickstart, limitations, contributing, privacy and source-preview notes | SOURCE PUBLISHED / RUNTIME GAPS DISCLOSED |
