@@ -32,7 +32,7 @@ One specific change to an existing project ("fix this typo", "add a delete butto
 
 ## Before the first code write
 For anything larger, four things must exist: the approved Planning task, the design decisions it relies on, its satisfied dependencies and the execution authorization, for example a valid Scoped Workspace Grant for the project-root folder. "Lanjut" or "langsung bikin aja" is not one of them.
-- **If any is missing,** write no code: say in one sentence what is missing, prepare it and ask for the missing pieces in one question.
+- **If any is missing,** write no code: say in one sentence what is missing, prepare it and ask for the missing pieces in one question. Keep that message to about 120 everyday words: what will change for the user, what it touches and any real risk. Leave command options, variable names and file formats for the record.
 - **Solo Prototype Fast-Track:** one clear yes to one described proposal can supply the design, the tasks and the grant together, recorded in one lean `PRODUCT.md`. All four prerequisites still apply. It ends when the project gains other users, sign-in, sensitive data or a hosted release.
 - Record approvals and delegated assumptions in existing project state in the same turn, never on the user's behalf.
 
@@ -46,6 +46,9 @@ For anything larger, four things must exist: the approved Planning task, the des
 This applies to every change, including a one-line fix.
 
 - **Keep test files inside the project folder,** in a `tmp-test` folder that you remove afterwards. The permission covers this folder only, so do not write to `../`, a system temp folder or the user's Downloads, including through a browser test. If a tool must, tell the user.
+
+- **Put the result where the user already works.** After the change, the program or file they normally open must show it. When a change to stored data is approved, keep an untouched copy, change the file the program actually reads, and say how to go back. A tidy result in a new file that the program ignores is not finished.
+- **Try it the way the user will.** Start it the way your report tells them to, from a fresh terminal without settings you made for yourself. In a page or window, click every button at least once, including those inside a pop-up. Running parts of the code or a simulated page does not count as this; if you could not do it, say exactly what was not tried.
 
 1. Test the real behavior, including wrong input and data that must survive. For sign-in, check stored password hashing, access limits and sessions. Never use real credentials or customer data.
 2. Keep planned, executed, passed and failed tests apart. Never claim a test you did not run.

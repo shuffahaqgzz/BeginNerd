@@ -45,6 +45,7 @@ Make BeginNerd usable in the current agent and project without reinstalling tool
 
 ## Offer the project safety baseline once
 - When a project folder exists, include in the first consent request an offer to add the five-line **Project safety baseline** from references/agent-governance.md to the project's agent instructions (AGENTS.md or the harness equivalent), appended to existing content.
+- In the same offer, add one line that makes agents open the skills, with the folder where they are installed: `Before you change any file or data in this project, however small, read .agents/skills/beginnerd-implement/SKILL.md and follow it. For a new app idea, read .agents/skills/beginnerd-product/SKILL.md first.` Recommend it most strongly for Codex, which shows the agent skill names without descriptions.
 - Write it only after consent and read it back; it keeps the secret, configuration and memory rules active even when no BeginNerd skill loads.
 
 ## Global configuration needs a named scope

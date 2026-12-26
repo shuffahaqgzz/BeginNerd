@@ -60,6 +60,8 @@ npx skills@latest add shuffahaqgzz/BeginNerd -a opencode
 
 Hermes has its own Skills Hub too. See the [native Hermes setup](docs/setup/MULTI-HARNESS-ADOPTION.md#hermes-agent--native-alternative) if you'd rather use its GitHub taps. Use **one installation route** per agent to avoid duplicate skills.
 
+**Using Codex?** Recent versions show the agent only the skill names, so it can miss them. Add the [one-line pointer to `AGENTS.md`](docs/setup/MULTI-HARNESS-ADOPTION.md#codex--make-the-skills-open) or name the skill in your message.
+
 **3. Start a conversation**
 
 > "I have an app idea, but I'm not sure what matters most. Use BeginNerd to help me understand the real problem first."

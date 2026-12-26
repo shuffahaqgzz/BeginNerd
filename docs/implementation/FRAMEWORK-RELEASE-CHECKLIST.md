@@ -13,7 +13,7 @@
 | Phase 4 Foundation | Installed versions and runtime; permissions in Claude Code, Codex and Antigravity; selected Graphify/Hindsight integrations only if opted in (otherwise N/A) | NOT EXECUTED |
 | Phase 5 Implementation | Approved tasks, QA tests, no unauthorized task split, recovery attempts | NOT EXECUTED |
 | Phase 6 Release/Ops | Separately authorized deployment, actual smoke, monitoring and lifecycle | NOT EXECUTED |
-| With and without skills | Blind-graded comparison that meets the BN-DEC-014 criteria; a failed comparison holds v1.0 | Claude: first run FAILED (8.44 with, 8.53 without), repeat after BN-DEC-015 PASSED (8.77 with, 8.33 without). Codex and Antigravity: FAILED in the first Antigravity session, restart after BN-DEC-016. v1.0 HELD |
+| With and without skills | Blind-graded comparison that meets the BN-DEC-014 criteria; a failed comparison holds v1.0 | Claude: first run FAILED (8.44 with, 8.53 without), repeat after BN-DEC-015 PASSED (8.77 with, 8.33 without). Codex and Antigravity: first run FAILED; second run met the numbers (8.20 with, 7.34 without) but is NOT RECORDED AS PASSED because Codex permissions differed between sessions. v1.0 HELD |
 | Real beginners | Three people try one small idea; at least two finish the first step without the Owner's help | NOT EXECUTED |
 | Live hook | Forbidden actions blocked in a live Claude Code session; status reported for Codex and Antigravity | NOT EXECUTED |
 | Real-world greenfield | A2 case: BeginNerd content board, full lifecycle, free hosting with sample data, two weeks of real use | CASE SELECTED (BN-DEC-014) / NOT EXECUTED |

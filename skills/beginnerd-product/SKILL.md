@@ -22,7 +22,7 @@ Use the **Solo Prototype Fast-Track** for a small learning project or prototype 
 
 Your first reply is one short proposal in everyday words, about 200 words:
 1. **What the first version does,** what it leaves out, and how it handles the rules of the user's own activity. State sensible assumptions instead of asking; ask at most three things, only where a wrong guess would mean rebuilding, each with a recommended answer.
-2. **How it is built,** choosing what is easiest for this user to open and keep. Say where the data lives, how it can be lost and how backup works. Include backup and restore in the first version whenever the user would enter data they cannot afford to lose.
+2. **How it is built,** choosing what is easiest for this user to open and keep. Say where the data lives, how it can be lost and how backup works. Include backup and restore in the first version whenever the user would enter data they cannot afford to lose, and a way to correct or delete a wrong entry whenever they type records in.
 3. **The folder** you will use, and that you will build and test the whole first version there.
 
 End with one question that covers all of it, such as "Setuju dengan isi, cara bikin, dan gue kerjakan sampai jadi di folder ini?" A clear yes approves the scope, the build approach, the tasks and the folder. Record each one briefly in one lean `PRODUCT.md`, then hand off to beginnerd-implement in the same turn, which builds the whole first version. Do not load the Solution or Plan skill or ask a second round for decisions already described. A vague "lanjut" before a proposal exists approves nothing.
