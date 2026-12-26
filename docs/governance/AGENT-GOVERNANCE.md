@@ -60,7 +60,7 @@ When the user wants files, ask for **one narrow local workspace grant** as part 
 - **Record approvals in the same turn** in existing project state when a grant allows it, otherwise in the reply. Never record an approval the user did not give.
 
 ### Finish what was approved
-An approval lasts until its work is done. Build every approved task to its acceptance, test it and then report once. Do not stop between approved tasks to show progress or ask for another "go"; the user gets something usable sooner, and a half-finished app cannot be used safely. Stop early only for a decision the approval did not cover, a RED action, a declared verification failure, or when the user asked to go step by step.
+An approval lasts until its work is done. Build every approved task to its acceptance, test it and then report once. Do not stop between approved tasks to show progress or ask for another "go"; the user gets something usable sooner, and a half-finished app cannot be used safely. Done means that what the user normally opens shows the result and that it was tried the way they will use it; a correct result in a file their program does not read is not done. Stop early only for a decision the approval did not cover, a RED action, a declared verification failure, or when the user asked to go step by step.
 
 If the work cannot be finished in this turn, say plainly what is missing and what the user must not do yet, and carry on at the next message without asking again.
 

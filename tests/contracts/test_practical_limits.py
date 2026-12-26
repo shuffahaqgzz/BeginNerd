@@ -96,9 +96,28 @@ class PracticalLimitsTests(unittest.TestCase):
                 for phrase in expected.get(skill, ()):
                     self.assertIn(phrase, value.lower())
 
+    def test_result_is_usable_and_tried_like_the_user(self):
+        """BN-DEC-017: a correct result the user cannot see or use is not done."""
+        self.assert_phrases("docs/governance/AGENT-GOVERNANCE.md", (
+            "tried the way they will use it", "a file their program does not read is not done"))
+        self.assert_phrases("skills/beginnerd-implement/SKILL.md", (
+            "put the result where the user already works", "when a change to stored data is approved",
+            "from a fresh terminal", "including those inside a pop-up", "about 120 everyday words"))
+        self.assert_phrases("skills/beginnerd-product/SKILL.md", ("a way to correct or delete a wrong entry",))
+
+    def test_pointer_line_is_the_same_everywhere(self):
+        """Codex 0.176.0 and later shows agents skill names without descriptions (BN-DEC-017)."""
+        line = ("before you change any file or data in this project, however small, read "
+                ".agents/skills/beginnerd-implement/skill.md and follow it. for a new app idea, read "
+                ".agents/skills/beginnerd-product/skill.md first.")
+        for path in ("skills/beginnerd-setup/SKILL.md", "docs/setup/MULTI-HARNESS-ADOPTION.md"):
+            self.assert_phrases(path, (line,))
+        self.assert_phrases("README.md", ("#codex--make-the-skills-open",))
+        self.assert_phrases("docs/setup/MULTI-HARNESS-ADOPTION.md", ("## codex — make the skills open", "this is a global setting"))
+
     def test_owner_decisions_are_registered(self):
         self.assert_phrases("docs/decisions/DECISION-REGISTER.md",
-                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013", "bn-dec-015", "bn-dec-016"))
+                            ("bn-dec-012", "5m amended by bn-dec-012", "bn-dec-013", "bn-dec-015", "bn-dec-016", "bn-dec-017"))
 
 
 if __name__ == "__main__":

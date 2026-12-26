@@ -46,6 +46,14 @@ The CLI's default is **project-scoped** installation; `-g` changes scope to glob
 
 Primary sources: [Skills CLI supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), [Claude Code skill docs](https://code.claude.com/docs/en/skills), [Cursor skill docs](https://cursor.com/docs/skills), [OpenCode skill docs](https://opencode.ai/docs/skills), and [Hermes Skills System](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/skills.md).
 
+## Codex — make the skills open
+
+**Codex shows the agent only skill names.** From version 0.176.0, Codex no longer puts skill descriptions in the agent's first list; it gives the name and location only ([OpenAI, Build skills](https://learn.chatgpt.com/docs/build-skills)). In a maintainer test on Codex 0.180 the agent opened a BeginNerd skill in two of three sessions. To make it reliable, use one of these:
+
+1. **Name the skill in your message,** for example "Pakai beginnerd-implement. Gabungin barang yang dobel di catatan stok gue." This needs no setup.
+2. **Add one line to the project's `AGENTS.md`,** which Codex reads in every session: `Before you change any file or data in this project, however small, read .agents/skills/beginnerd-implement/SKILL.md and follow it. For a new app idea, read .agents/skills/beginnerd-product/SKILL.md first.`
+3. **Turn descriptions back on for all projects** with `omit_skill_descriptions = false` under `[features]` in your own `~/.codex/config.toml`, then restart Codex. This is a global setting, so change it yourself or approve that exact change.
+
 ## Hermes Agent — native alternative
 
 Hermes supports native skill taps from a GitHub repo whose skill directories sit under `skills/`. BeginNerd already has this layout. From a Hermes installation:
