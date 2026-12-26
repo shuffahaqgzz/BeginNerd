@@ -42,6 +42,28 @@ class ReadOnlyHookTests(unittest.TestCase):
         # A text search for the literal word '.env' inside a safe explicit file is not a path traversal.
         self.assertEqual(self.decide("Grep", {"path": "docs/README.md", "pattern": ".env"}), "allow")
 
+    def test_single_file_grep_accepts_display_options_only(self):
+        # A live Claude Code session sends output_mode with an ordinary one-file search.
+        safe = {"path": "docs/README.md", "pattern": "architecture"}
+        for extra in (
+            {"output_mode": "content"},
+            {"output_mode": "files_with_matches", "head_limit": 0},
+            {"output_mode": "content", "-n": True, "-i": False, "-C": 2, "offset": 1},
+            {"-o": True, "multiline": True, "-A": 1, "-B": 1, "context": 3},
+        ):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.decide("Grep", {**safe, **extra}), "allow")
+                self.assertEqual(self.decide("Grep", {**safe, **extra, "path": "."}), "deny")
+                self.assertEqual(self.decide("Grep", {**safe, **extra, "path": ".env"}), "deny")
+                self.assertEqual(self.decide("Grep", {"pattern": "x", **extra}), "deny")
+        for bad in (
+            {"output_mode": "everything"}, {"output_mode": ["content"]}, {"-n": "true"},
+            {"-A": -1}, {"-C": True}, {"head_limit": "5"}, {"type": "md"},
+            {"glob": "*.md"}, {"--files": True},
+        ):
+            with self.subTest(bad=bad):
+                self.assertEqual(self.decide("Grep", {**safe, **bad}), "deny")
+
     def test_recurse_and_glob_are_denied(self):
         for tool, data in [
             ("Grep", {"pattern": "anything"}),

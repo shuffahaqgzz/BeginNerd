@@ -33,6 +33,11 @@ SENSITIVE_DATA_NAME = re.compile(
     r"\.(?:json|ya?ml|toml|ini|cfg|conf|properties|xml|txt|csv|enc|bak|old)$"
 )
 GLOB_META = frozenset("*?[]{}")
+# Grep options that only change how matches in the one named file are shown or matched.
+# Claude Code sends them with ordinary searches. Selectors such as "glob" and "type" stay denied.
+GREP_OUTPUT_MODES = frozenset({"content", "files_with_matches", "count"})
+GREP_FLAGS = frozenset({"-n", "-i", "-o", "multiline"})
+GREP_COUNTS = frozenset({"-A", "-B", "-C", "context", "head_limit", "offset"})
 
 
 def _safe_root(raw):
@@ -127,6 +132,23 @@ def _allowed_regular_file(raw, root):
         return False
 
 
+def _allowed_grep_options(data):
+    for name, value in data.items():
+        if name in ("path", "pattern"):
+            continue
+        if name == "output_mode":
+            valid = isinstance(value, str) and value in GREP_OUTPUT_MODES
+        elif name in GREP_FLAGS:
+            valid = type(value) is bool
+        elif name in GREP_COUNTS:
+            valid = type(value) is int and value >= 0
+        else:
+            valid = False
+        if not valid:
+            return False
+    return True
+
+
 def decide(record, allowed_root=None):
     """Evaluate only well-understood explicit-file reads; otherwise deny."""
     root = _safe_root(allowed_root)
@@ -155,9 +177,9 @@ def decide(record, allowed_root=None):
         return "allow" if _allowed_regular_file(data.get("file_path"), root) else "deny"
 
     # Grep is allowed against ONE explicit existing regular file only. In particular,
-    # 'glob', directory path '.', implicit search root, broad includes and other
-    # tool-specific parameters are intentionally denied, not merely name-filtered.
-    if set(data) - {"path", "pattern"}:
+    # 'glob', 'type', directory path '.', implicit search root, broad includes and
+    # unknown parameters are intentionally denied, not merely name-filtered.
+    if not _allowed_grep_options(data):
         return "deny"
     pattern = data.get("pattern")
     if not isinstance(pattern, str) or not pattern or len(pattern) > 4096:
